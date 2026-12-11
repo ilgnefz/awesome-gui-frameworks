@@ -1,13 +1,12 @@
-# 每天抓一次 Star 数，写进 data/stars.json，校验通过后自动合进 main。
+# 每天抓一次 Star 数，写进 data/stars.json 再推回 main。
 #
 # 为什么要有这个：访客浏览器直接打 GitHub API 只有 60 次/小时（按 IP），
 # 125 个仓库根本不够看，首屏常常全是「—」。仓库里存一份快照，页面一打开
 # 就有数字，浏览器端再按需刷新。
 #
-# 为什么不直接 push main：main 开了「必过检查：数据校验」，直接推送的提交
-# 身上没有这个状态，会被 GH006 拒掉。所以走官方推荐的路径——
-# 推到临时分支 → 在这个分支上触发一次「校验数据」→ 通过了再 squash 合并。
-# 不 checkout 别人的代码，全程只动 data/stars.json。
+# 用内置 GITHUB_TOKEN（5000 次/小时），不需要配 secrets，也不 checkout 任何外来代码。
+# main 的分支保护只禁强推和删除、没开「必过检查」——开了的话这种机器提交会
+# 被 GH006 拒掉（推送的提交身上没有检查状态），所以这里直接推。
 name: 更新 Star 快照
 
 on:
@@ -18,8 +17,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
-  actions: write # 需要在分支上触发「校验数据」
 
 concurrency:
   group: stars
@@ -29,10 +26,7 @@ jobs:
   stars:
     name: 抓取 Star
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      BRANCH: stars/auto
+    timeout-minutes: 10
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -49,91 +43,44 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/fetch_stars.py 2>&1 | tee stars.log
 
-      # 只有数字真的变了才继续：脚本每次都会刷新 updated_at，
-      # 光凭 git diff 判断会变成「天天一条空提交」。
-      - name: 判断数字有没有变化
-        id: change
+      # 只有数字真的变了才提交：脚本每次都会刷新 updated_at，
+      # 光凭 git diff 判断会变成「每天一条空提交」。
+      - name: 数字有变化才提交
+        id: commit
         run: |
           previous=$(git show HEAD:data/stars.json | python -c \
             'import json,sys; print(json.dumps(json.load(sys.stdin).get("repos", {}), sort_keys=True))')
           current=$(python -c \
             'import json; print(json.dumps(json.load(open("data/stars.json"))["repos"], sort_keys=True))')
+
           if [ "$previous" = "$current" ]; then
             git checkout -- data/stars.json
-            echo "Star 数没有变化，今天不提交"
+            echo "Star 数没有变化，不提交（快照时间保持上一次真正更新的时刻）"
             echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            count=$(python -c 'import json; print(len(json.load(open("data/stars.json"))["repos"]))')
-            echo "Star 数有变化（$count 个仓库），准备提交"
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "count=$count" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
-      - name: 推到临时分支并开 PR
-        id: pr
-        if: steps.change.outputs.changed == 'true'
-        run: |
+          count=$(python -c 'import json; print(len(json.load(open("data/stars.json"))["repos"]))')
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
           git add data/stars.json
-          git commit -m "chore(stars): 更新 ${{ steps.change.outputs.count }} 个仓库的 Star 快照"
-          # 分支是复用的，每次覆盖上一次的提交
-          git push --force origin "$BRANCH"
+          git commit -m "chore(stars): 更新 ${count} 个仓库的 Star 快照"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
 
-          num=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
-          if [ -z "$num" ] || [ "$num" = "null" ]; then
-            gh pr create --head "$BRANCH" --base main \
-              --title "chore(stars): 更新 Star 快照" \
-              --body "每天定时抓取 Star 数生成的快照，只改 data/stars.json。由「更新 Star 快照」工作流自动创建，校验通过后自动 squash 合并，不需要人工 review。" >/dev/null
-            num=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
-          fi
-          echo "PR #$num"
-          echo "number=$num" >> "$GITHUB_OUTPUT"
-
-      # GITHUB_TOKEN 推的分支不会触发 pull_request 工作流，但 workflow_dispatch
-      # 是个例外——手动派发能在这条分支的最新提交上跑出「数据校验」状态，
-      # 必过检查才会满足，PR 才允许合并。
-      - name: 在分支上触发数据校验
-        if: steps.change.outputs.changed == 'true'
+      # 抓取期间别人可能刚推过 main，被拒就 rebase 再试
+      - name: 推回 main
+        if: steps.commit.outputs.changed == 'true'
         run: |
-          # 记下分支上已有的最后一次运行，避免把上一次的旧运行当成这一次
-          before=$(gh run list --workflow=validate.yml --branch "$BRANCH" --limit 1 \
-                     --json databaseId --jq '.[0].databaseId // 0')
-          gh workflow run validate.yml --ref "$BRANCH"
-          run_id=""
-          for _ in $(seq 1 12); do
-            sleep 5
-            run_id=$(gh run list --workflow=validate.yml --branch "$BRANCH" --limit 1 \
-                       --json databaseId --jq '.[0].databaseId // 0')
-            if [ -n "$run_id" ] && [ "$run_id" != "$before" ]; then
-              break
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "✓ 已推送（第 $attempt 次尝试）"
+              exit 0
             fi
-            run_id=""
+            echo "推送被拒，拉取远端后重试（第 $attempt 次）"
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
           done
-          if [ -z "$run_id" ]; then
-            echo "::error::没等到校验运行启动，请到 Actions 页面看「校验数据」"
-            exit 1
-          fi
-          echo "校验运行 $run_id"
-          gh run watch "$run_id" --exit-status --interval 5 \
-            || { echo "::error::数据校验没通过，Star 快照这次不合并"; exit 1; }
-
-      - name: squash 合并
-        if: steps.change.outputs.changed == 'true'
-        run: |
-          num="${{ steps.pr.outputs.number }}"
-          gh pr merge "$num" --squash --auto \
-            || { echo "::error::合并失败，请确认 Allow auto-merge 与「数据校验」必过检查仍在"; exit 1; }
-
-          for _ in $(seq 1 18); do
-            state=$(gh pr view "$num" --json state,mergedAt --jq '"\(.state) \(.mergedAt)"')
-            case "$state" in
-              "MERGED "*) echo "✓ 已合并（$state）"; exit 0 ;;
-            esac
-            sleep 5
-          done
-          echo "::error::PR #$num 排队 90 秒仍未合并，请检查必过检查与分支保护设置"
+          echo "::error::连续 3 次推送失败，请检查 main 的分支保护是否拦住了 GitHub Actions"
           exit 1
 
       - name: 写入摘要
@@ -143,8 +90,8 @@ jobs:
             echo "## Star 快照"
             echo
             if [ -s stars.log ]; then head -n 1 stars.log; fi
-            if [ "${{ steps.change.outputs.changed }}" = "true" ]; then
-              echo "**有变化**：${{ steps.change.outputs.count }} 个仓库，已开 PR #${{ steps.pr.outputs.number }} 并按校验结果合并"
+            if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+              echo "**已提交**：${{ steps.commit.outputs.count }} 个仓库的数值有变化"
             else
               echo "**无变化**：本次没有提交"
             fi
