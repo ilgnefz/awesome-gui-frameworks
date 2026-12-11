@@ -1,0 +1,76 @@
+# PR 进来后自动过审 + 排队合并：
+#   - 只改 data/、assets/icons/、README 的 PR：Actions 直接 approve
+#   - 动了代码/工作流的 PR：不 approve，只排队，等人工看过
+#   - 在 PR 上打 no-automerge 标签、或转成草稿：整个跳过
+#
+# 合并方式固定 squash，等「数据校验」这个必过检查通过才真正合。
+# 用 pull_request_target：拿得到可写 token，且不检出 PR 的代码（别在这里 checkout PR）。
+name: 自动合并
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  automerge:
+    name: 自动审查并排队合并
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.user.login != 'github-actions[bot]' &&
+      !contains(github.event.pull_request.labels.*.name, 'no-automerge')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 区分改动范围
+        id: scope
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr view "$PR" --repo "$REPO" --json files --jq '.files[].path' | sort > changed.txt
+          echo "改动文件："
+          cat changed.txt
+          echo
+          if grep -Ev '^(data/[^/]+\.json|data/languages/[^/]+\.json|data/i18n/[^/]+\.json|assets/icons/[^/]+|README\.md|README\.zh-CN\.md)$' \
+               changed.txt > outside.txt; then
+            echo "data_only=false" >> "$GITHUB_OUTPUT"
+            echo "下面这些文件不在「纯数据」范围，需要人工看过后再合："
+            cat outside.txt
+          else
+            echo "data_only=true" >> "$GITHUB_OUTPUT"
+            echo "✓ 只改了 data/、assets/icons/ 或 README，可以自动通过审查"
+          fi
+
+      - name: 自动通过审查（仅纯数据改动）
+        if: steps.scope.outputs.data_only == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          # 自己给自己提的 PR 没法 approve，忽略这一句就好
+          gh pr review "$PR" --repo "$REPO" --approve \
+            --body "只改了 data/、assets/icons/ 或 README，由 Actions 自动通过审查；等「数据校验」通过后自动 squash 合并。" \
+            || echo "（approve 跳过：可能是仓库主人自己提的 PR）"
+
+      - name: 排进自动合并队列
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          if gh pr merge "$PR" --repo "$REPO" --squash --auto; then
+            echo "✓ 已排队，等必过检查通过后自动 squash 合并"
+          else
+            echo "::error::开启自动合并失败。请确认：① Settings → General → Pull Requests 勾选了 Allow auto-merge；② main 的分支保护里把「数据校验」设为必过检查。"
+            exit 1
+          fi

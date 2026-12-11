@@ -149,6 +149,18 @@ Checklist:
 - [ ] multi-language frameworks have a matching real entry in every language file, with identical fields
 - [ ] the PR covers one topic (one framework, one section, or one tag)
 
+## CI and auto-merge
+
+Every PR runs `.github/workflows/validate.yml` ("校验数据"): it rebuilds `data/frameworks.json`, runs `validate_data.py`, then checks that the generated file matches the sources — edit only the source files and forget the rebuild, and this step goes red. Errors show up as inline annotations on the PR's Files changed tab, with a summary in the job summary.
+
+Once it passes, `.github/workflows/auto-merge.yml` takes over:
+
+- PRs that only touch `data/**/*.json`, `assets/icons/`, or `README*.md` are approved by Actions and squash-merged automatically as soon as "校验数据" passes;
+- PRs that touch `index.html`, `assets/js`, `assets/css`, or `.github/workflows` are only queued, and wait for a human approval;
+- add the `no-automerge` label or convert the PR to a draft to skip both steps.
+
+For an account's first PR to this repo, GitHub asks a maintainer to click "Approve and run workflows" before anything runs; from that account's second PR onward it is fully automatic.
+
 ## License
 
 Code and docs are [MIT](LICENSE). Entries are curated by hand and their homepages, repos, and project status can change upstream; names, trademarks, and icons belong to their respective owners.

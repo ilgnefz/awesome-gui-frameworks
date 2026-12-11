@@ -149,6 +149,18 @@ Windows 上用 `python` 或 `py` 都行；预览更省事的做法是直接双�
 - [ ] 多语言框架在每个语言文件里都有对应真实条目，且各份字段一致
 - [ ] 一个 PR 只做一件事（一个框架、一个分区或一个标签）
 
+## CI 与自动合并
+
+每个 PR 都会自动跑 `.github/workflows/validate.yml`（名为「校验数据」）：重新构建 `data/frameworks.json`、跑一遍 `validate_data.py`，再检查生成物是否跟源文件一致——只想改源文件却忘了提交生成物，这一步就会红。错误会以行内注解的形式出现在 PR 的 Files changed 里，Summary 里也有一份结论。
+
+通过之后由 `.github/workflows/auto-merge.yml` 处理：
+
+- 只改 `data/**/*.json`、`assets/icons/`、`README*.md` 的 PR，Actions 会直接 approve，并在「数据校验」通过后自动 squash 合并；
+- 动了 `index.html`、`assets/js`、`assets/css`、`.github/workflows` 的 PR 只排进合并队列，等人工 approve；
+- 给 PR 打上 `no-automerge` 标签，或把它转成草稿，自动审查和合并都会跳过。
+
+首次给这个仓库提 PR 的账号，GitHub 默认要维护者点一次「Approve and run workflows」才会开始跑，之后同一账号的 PR 就是全自动的。
+
 ## 许可
 
 代码与文档采用 [MIT](LICENSE)。条目为人工整理，官网、仓库地址与项目状态可能随上游变化；各框架名称、商标与图标归各自权利人所有。

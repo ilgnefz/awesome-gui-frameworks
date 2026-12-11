@@ -1,0 +1,82 @@
+# 别人提 PR 时自动跑的三件事：
+#   1. 用 data/languages/*.json 重新生成 data/frameworks.json
+#   2. 校验源文件与三语文案（scripts/validate_data.py）
+#   3. 确认生成物确实跟源文件一致（防止提交时忘了重新构建）
+#
+# 这个检查通过后，auto-merge.yml 才会把 PR 排队合并。
+name: 校验数据
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # 同一个 PR 连推几次只跑最新一次
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: 数据校验
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 重新生成 frameworks.json
+        run: python scripts/build_data.py | tee build.log
+
+      - name: 校验源文件与三语文案
+        run: python scripts/validate_data.py | tee validate.log
+
+      - name: 检查生成物是否与源文件同步
+        run: |
+          if ! git diff --quiet -- data/frameworks.json; then
+            echo "::error file=data/frameworks.json::与 data/languages 下的源文件不一致，请本地运行 python scripts/build_data.py 后把结果一起提交"
+            git --no-pager diff --stat -- data/frameworks.json
+            exit 1
+          fi
+          echo "✓ data/frameworks.json 与源文件一致"
+
+      # 失败时把每条错误变成 PR 页面上的行内注解，并在 Summary 里贴一份结论
+      - name: 写入注解与检查摘要
+        if: always()
+        run: |
+          if [ -s validate.log ]; then
+            grep -E '^[[:space:]]*✗' validate.log | sed -E 's/^[[:space:]]*✗[[:space:]]*/::error::/' || true
+          fi
+          {
+            echo "## 数据校验"
+            echo
+            if [ -s build.log ]; then
+              sed -n '1,2p' build.log
+              echo
+            fi
+            if grep -q '✓ 数据校验通过' validate.log 2>/dev/null; then
+              echo "**结果：通过**"
+            else
+              echo "**结果：未通过**"
+              echo
+              echo '```'
+              if [ -s validate.log ]; then
+                grep -E '✗|发现 [0-9]+ 个错误' validate.log || tail -n 30 validate.log
+              else
+                echo "构建脚本没有跑起来，看上面那一步的日志。"
+              fi
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
