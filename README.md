@@ -1,6 +1,8 @@
 # awesome-gui-frameworks
 
 > Language: **English** · [简体中文](README.zh-CN.md)
+>
+> **Live site: <https://ilgnefz.github.io/awesome-gui-frameworks/>** — that is the site to browse and share; this repository is the data source behind it.
 
 A GUI framework index grouped by programming language — native widgets, self-rendered engines, and WebView/hybrid — where every entry carries a one-line intro, a homepage, a repo, and a live star count.
 
@@ -165,6 +167,12 @@ There is also a daily `.github/workflows/stars.yml` ("更新 Star 快照"): ever
 
 Branch protection on `main` only blocks force pushes and deletions, not required status checks: a required check would reject this machine commit with `GH006` (a directly pushed commit carries no check status). Validation still gates merging — `auto-merge.yml` only queues a merge once "数据校验" succeeds.
 
+## Live site
+
+The site is served by GitHub Pages straight from `main`: **<https://ilgnefz.github.io/awesome-gui-frameworks/>**. There is no server-side build — the browser reads the JSON that `scripts/build_data.py` has generated, which is why every data PR must commit `data/frameworks.json` along with the source files. A merge to `main` goes live within a minute or so.
+
+To preview locally, run `python scripts/serve.py` and open <http://127.0.0.1:8003/>; it rebuilds whenever a source file changes and sends `no-store`, so a refresh always shows the current data.
+
 ## License
 
-Code and docs are [MIT](LICENSE). Entries are curated by hand and their homepages, repos, and project status can change upstream; names, trademarks, and icons belong to their respective owners.
+Code, docs, and the catalog data (`data/**/*.json`) are [MIT](LICENSE) — reuse them freely, a link back is appreciated but not required. Entries are curated by hand and their homepages, repos, and project status can change upstream; names, trademarks, and icons belong to their respective owners.

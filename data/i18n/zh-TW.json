@@ -147,7 +147,8 @@
     "zigui-gpu": "以 Zig 撰寫的跨平台 GPU 加速 GUI：直接呼叫各平台原生圖形 API，不加入有損抽象層。",
     "webview-zig": "極簡 webview 函式庫的 Zig 綁定，一行程式碼開一個系統 WebView 視窗，適合替 Zig 程式補上介面。",
     "wxerlang": "Erlang/OTP 內建的 wx 模組，把 wxWidgets 原生元件帶進 Erlang，可做桌面工具與除錯介面。",
-    "erlang-gui": "以 Erlang 撰寫原生 GUI 的實驗專案，視窗與算繪交給 Rust 端，介面仍在驗證階段。"
+    "erlang-gui": "以 Erlang 撰寫原生 GUI 的實驗專案，視窗與算繪交給 Rust 端，介面仍在驗證階段。",
+    "kernetile": "C++20 宣告式 UI，Fluent 2 風格元件配 SwiftUI/Flutter 式鏈式 DSL；內建 GPU Compute 與多執行緒 SIMD CPU 瓦片光柵器，單檔應用約 700 KB。"
   },
   "tags": {
     "webview": {

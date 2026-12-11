@@ -1,6 +1,8 @@
 # awesome-gui-frameworks
 
 > 语言：**简体中文** · [English](README.md)
+>
+> **官网：<https://ilgnefz.github.io/awesome-gui-frameworks/>** —— 浏览和分享请用这个地址；本仓库是它背后的数据源。
 
 一份按编程语言分组的 GUI 框架索引——原生控件、自绘引擎、WebView 混合架构，每条附一句介绍、官网、仓库与实时 Star 数。
 
@@ -165,6 +167,12 @@ Windows 上用 `python` 或 `py` 都行；预览更省事的做法是直接双�
 
 `main` 的分支保护只禁强推和删除、没开「必过检查」——开了的话这种机器提交会被 `GH006` 拒掉（直接推送的提交身上没有检查状态）。校验仍然卡在自动合并这一层：`auto-merge.yml` 只在「数据校验」成功后才会排队合并。
 
+## 官网
+
+站点由 GitHub Pages 直接从 `main` 发布：**<https://ilgnefz.github.io/awesome-gui-frameworks/>**。服务端没有构建环节——浏览器读的是 `scripts/build_data.py` 已经生成好的 JSON，所以每个数据 PR 都必须把 `data/frameworks.json` 一起提交。合进 `main` 后一分钟内生效。
+
+本地预览跑 `python scripts/serve.py`，打开 <http://127.0.0.1:8003/>；源文件一改它就会重建，并带 `no-store`，刷新就能看到最新数据。
+
 ## 许可
 
-代码与文档采用 [MIT](LICENSE)。条目为人工整理，官网、仓库地址与项目状态可能随上游变化；各框架名称、商标与图标归各自权利人所有。
+代码、文档与目录数据（`data/**/*.json`）均采用 [MIT](LICENSE)——可自由复用，带个回链更好但不强制。条目为人工整理，官网、仓库地址与项目状态可能随上游变化；各框架名称、商标与图标归各自权利人所有。

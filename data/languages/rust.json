@@ -109,7 +109,7 @@
         "macos",
         "linux"
       ],
-      "license": "",
+      "license": "Apache-2.0",
       "icon": "gpui-kit.svg"
     },
     {

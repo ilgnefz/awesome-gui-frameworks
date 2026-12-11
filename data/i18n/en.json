@@ -147,7 +147,8 @@
     "zigui-gpu": "A cross-platform, GPU-accelerated GUI in Zig that drives each platform's native graphics API directly.",
     "webview-zig": "Zig bindings for the tiny webview library: one line opens a system WebView window for your Zig program.",
     "wxerlang": "The wx module that ships with Erlang/OTP, bringing wxWidgets native widgets to Erlang desktop tools.",
-    "erlang-gui": "An experiment in building native GUIs from Erlang, with the Rust side owning windows and rendering."
+    "erlang-gui": "An experiment in building native GUIs from Erlang, with the Rust side owning windows and rendering.",
+    "kernetile": "C++20 declarative UI in the Fluent 2 style with a SwiftUI/Flutter-like fluent DSL; pairs a GPU-compute renderer with a multi-threaded SIMD CPU tile rasterizer, in single-file apps around 700 KB."
   },
   "tags": {
     "webview": {

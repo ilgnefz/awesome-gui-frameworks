@@ -446,6 +446,23 @@
           "icon": "juce.svg"
         },
         {
+          "id": "kernetile",
+          "name": "KerneTile",
+          "homepage": "https://laster-dev.github.io/KerneTile/",
+          "repo": "Laster-dev/KerneTile",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "web",
+            "embedded"
+          ],
+          "license": "MIT"
+        },
+        {
           "id": "lgi",
           "name": "Lgi",
           "homepage": "https://www.memecode.com/lgi/",
@@ -2103,7 +2120,7 @@
             "macos",
             "linux"
           ],
-          "license": "",
+          "license": "Apache-2.0",
           "icon": "gpui-kit.svg"
         },
         {
