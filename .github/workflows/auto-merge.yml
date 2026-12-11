@@ -1,76 +1,108 @@
-# PR 进来后自动过审 + 排队合并：
-#   - 只改 data/、assets/icons/、README 的 PR：Actions 直接 approve
+# 「校验数据」跑完后接手：
+#   - 只改 data/**/*.json、assets/icons/、README 的 PR：Actions 直接 approve
 #   - 动了代码/工作流的 PR：不 approve，只排队，等人工看过
-#   - 在 PR 上打 no-automerge 标签、或转成草稿：整个跳过
+#   - 打了 no-automerge 标签、或转成草稿：整个跳过
 #
-# 合并方式固定 squash，等「数据校验」这个必过检查通过才真正合。
-# 用 pull_request_target：拿得到可写 token，且不检出 PR 的代码（别在这里 checkout PR）。
+# 为什么不用 pull_request_target：公开仓库默认被 GitHub 的 Actions 事件策略拦掉
+# （跑起来就是 startup_failure）。workflow_run 由默认分支里的本文件运行，拿得到
+# 可写 token，而且这里只用 gh 读 PR 元数据、不做 checkout，不会执行 PR 里的代码。
 name: 自动合并
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: ["校验数据"]
+    types: [completed]
 
 permissions:
   contents: write
   pull-requests: write
+  actions: read
 
 concurrency:
-  group: automerge-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: automerge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 
 jobs:
   automerge:
     name: 自动审查并排队合并
-    if: >-
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.user.login != 'github-actions[bot]' &&
-      !contains(github.event.pull_request.labels.*.name, 'no-automerge')
+    if: >
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: 区分改动范围
-        id: scope
+      # 用 head_sha 反查这次校验属于哪个开放 PR；直接推 main 的运行会被跳过
+      - name: 找到对应的 PR
+        id: find
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          num=$(gh pr list --repo "$REPO" --state open --limit 100 \
+                  --json number,headRefOid \
+                  --jq "[.[] | select(.headRefOid == \"$SHA\")][0].number")
+          if [ -z "$num" ] || [ "$num" = "null" ]; then
+            echo "这次运行不对应任何开放 PR（大概是直接推送 main），跳过。"
+            echo "number=" >> "$GITHUB_OUTPUT"
+          else
+            echo "PR #$num"
+            echo "number=$num" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 区分改动范围
+        id: scope
+        if: steps.find.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.find.outputs.number }}
           REPO: ${{ github.repository }}
         run: |
           gh pr view "$PR" --repo "$REPO" --json files --jq '.files[].path' | sort > changed.txt
+          labels=$(gh pr view "$PR" --repo "$REPO" --json labels --jq '.labels[].name' | tr '\n' ' ')
+          draft=$(gh pr view "$PR" --repo "$REPO" --json isDraft --jq '.isDraft')
           echo "改动文件："
           cat changed.txt
-          echo
-          if grep -Ev '^(data/[^/]+\.json|data/languages/[^/]+\.json|data/i18n/[^/]+\.json|assets/icons/[^/]+|README\.md|README\.zh-CN\.md)$' \
-               changed.txt > outside.txt; then
-            echo "data_only=false" >> "$GITHUB_OUTPUT"
+          echo "标签：${labels:-（无）} 草稿：$draft"
+
+          if [ "$draft" = "true" ]; then
+            echo "草稿 PR，跳过自动审查与合并"
+            echo "action=skip" >> "$GITHUB_OUTPUT"
+          elif echo " $labels " | grep -q ' no-automerge '; then
+            echo "带 no-automerge 标签，跳过自动审查与合并"
+            echo "action=skip" >> "$GITHUB_OUTPUT"
+          elif grep -Ev '^(data/[^/]+\.json|data/languages/[^/]+\.json|data/i18n/[^/]+\.json|assets/icons/[^/]+|README\.md|README\.zh-CN\.md)$' \
+                 changed.txt > outside.txt; then
             echo "下面这些文件不在「纯数据」范围，需要人工看过后再合："
             cat outside.txt
+            echo "action=queue" >> "$GITHUB_OUTPUT"
           else
-            echo "data_only=true" >> "$GITHUB_OUTPUT"
             echo "✓ 只改了 data/、assets/icons/ 或 README，可以自动通过审查"
+            echo "action=approve" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 自动通过审查（仅纯数据改动）
-        if: steps.scope.outputs.data_only == 'true'
+        if: steps.find.outputs.number != '' && steps.scope.outputs.action == 'approve'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
+          PR: ${{ steps.find.outputs.number }}
           REPO: ${{ github.repository }}
         run: |
-          # 自己给自己提的 PR 没法 approve，忽略这一句就好
+          # 仓库主人自己提的 PR 没法 approve，忽略这一句就好
           gh pr review "$PR" --repo "$REPO" --approve \
-            --body "只改了 data/、assets/icons/ 或 README，由 Actions 自动通过审查；等「数据校验」通过后自动 squash 合并。" \
+            --body "只改了 data/、assets/icons/ 或 README，由 Actions 自动通过审查；「数据校验」已通过，随后自动 squash 合并。" \
             || echo "（approve 跳过：可能是仓库主人自己提的 PR）"
 
-      - name: 排进自动合并队列
+      - name: squash 合并
+        if: steps.find.outputs.number != '' && steps.scope.outputs.action != 'skip'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
+          PR: ${{ steps.find.outputs.number }}
           REPO: ${{ github.repository }}
         run: |
           if gh pr merge "$PR" --repo "$REPO" --squash --auto; then
-            echo "✓ 已排队，等必过检查通过后自动 squash 合并"
+            echo "✓ 已合并或已排队（有别的必过检查时等它通过）"
           else
-            echo "::error::开启自动合并失败。请确认：① Settings → General → Pull Requests 勾选了 Allow auto-merge；② main 的分支保护里把「数据校验」设为必过检查。"
+            echo "::error::合并失败。请确认仓库 Settings → General → Pull Requests 勾了 Allow auto-merge，且 main 的分支保护里把「数据校验」设为必过检查。"
             exit 1
           fi
