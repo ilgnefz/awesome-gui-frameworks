@@ -163,6 +163,24 @@
       "icon": "mirui.svg"
     },
     {
+      "id": "native-shell",
+      "name": "Native Shell",
+      "homepage": "https://nsh.dev/",
+      "repo": "longbridge/nsh",
+      "tags": [
+        "declarative",
+        "native",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "Apache-2.0",
+      "icon": "native-shell.svg"
+    },
+    {
       "id": "relm4",
       "name": "Relm4",
       "homepage": "https://relm4.org/",

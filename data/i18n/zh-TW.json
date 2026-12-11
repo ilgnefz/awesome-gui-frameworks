@@ -3,7 +3,7 @@
   "meta": {
     "title": "Awesome GUI Frameworks",
     "subtitle": "按語言分類的圖形介面框架索引",
-    "description": "一份按程式語言整理的 GUI 框架索引：桌面、行動端、嵌入式該怎麼選，可以依算繪方式、編程範式與目標平台篩選，每條附一句定位、授權、官網與倉庫。"
+    "description": "一份按程式語言整理的 GUI 框架索引"
   },
   "frameworks": {
     "tauri": "用 Rust 做後端、系統 WebView 做前端，前端可任選 React/Vue/Svelte。相比 Electron 體積和記憶體佔用都小得多，現已涵蓋桌面與行動端。",
@@ -148,7 +148,8 @@
     "webview-zig": "極簡 webview 函式庫的 Zig 綁定，一行程式碼開一個系統 WebView 視窗，適合替 Zig 程式補上介面。",
     "wxerlang": "Erlang/OTP 內建的 wx 模組，把 wxWidgets 原生元件帶進 Erlang，可做桌面工具與除錯介面。",
     "erlang-gui": "以 Erlang 撰寫原生 GUI 的實驗專案，視窗與算繪交給 Rust 端，介面仍在驗證階段。",
-    "kernetile": "C++20 宣告式 UI，Fluent 2 風格元件配 SwiftUI/Flutter 式鏈式 DSL；內建 GPU Compute 與多執行緒 SIMD CPU 瓦片光柵器，單檔應用約 700 KB。"
+    "kernetile": "C++20 宣告式 UI，Fluent 2 風格元件配 SwiftUI/Flutter 式鏈式 DSL；內建 GPU Compute 與多執行緒 SIMD CPU 瓦片光柵器，單檔應用約 700 KB。",
+    "native-shell": "以 Rust 撰寫的跨端原生 UI 框架，介面用 TSX 描述，落到各平台各自的檢視上（Web 輸出 HTML、終端出字元單元），一份程式碼涵蓋桌面、行動端與網頁。"
   },
   "tags": {
     "webview": {

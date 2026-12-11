@@ -3,7 +3,7 @@
   "meta": {
     "title": "Awesome GUI Frameworks",
     "subtitle": "GUI frameworks, by language",
-    "description": "An index of GUI frameworks grouped by programming language — narrow desktop, mobile, and embedded options by rendering approach, paradigm, and target platform; every entry carries a one-line take, license, homepage, and repo."
+    "description": "A GUI framework index grouped by programming language."
   },
   "frameworks": {
     "tauri": "Rust backend with a system WebView frontend; bring any React/Vue/Svelte stack. Far smaller binaries and lower memory use than Electron, now covering desktop and mobile.",
@@ -148,7 +148,8 @@
     "webview-zig": "Zig bindings for the tiny webview library: one line opens a system WebView window for your Zig program.",
     "wxerlang": "The wx module that ships with Erlang/OTP, bringing wxWidgets native widgets to Erlang desktop tools.",
     "erlang-gui": "An experiment in building native GUIs from Erlang, with the Rust side owning windows and rendering.",
-    "kernetile": "C++20 declarative UI in the Fluent 2 style with a SwiftUI/Flutter-like fluent DSL; pairs a GPU-compute renderer with a multi-threaded SIMD CPU tile rasterizer, in single-file apps around 700 KB."
+    "kernetile": "C++20 declarative UI in the Fluent 2 style with a SwiftUI/Flutter-like fluent DSL; pairs a GPU-compute renderer with a multi-threaded SIMD CPU tile rasterizer, in single-file apps around 700 KB.",
+    "native-shell": "A cross-platform native UI framework in Rust: write the UI in TSX and it lands on each platform's own views (HTML on the web, character cells in a terminal), one codebase for desktop, mobile, and web."
   },
   "tags": {
     "webview": {
