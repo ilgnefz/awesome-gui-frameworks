@@ -1,0 +1,86 @@
+{
+  "id": "java",
+  "name": "Java",
+  "color": "#b07219",
+  "frameworks": [
+    {
+      "id": "codename-one",
+      "name": "Codename One",
+      "homepage": "https://www.codenameone.com/",
+      "repo": "codenameone/CodenameOne",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "ios",
+        "android",
+        "web"
+      ],
+      "license": "GPL-2.0 + Classpath Exception",
+      "icon": "codename-one.png"
+    },
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "javafx",
+      "name": "JavaFX",
+      "homepage": "https://openjfx.io/",
+      "repo": "openjdk/jfx",
+      "tags": [
+        "retained-mode",
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "GPL-2.0 + Classpath Exception",
+      "icon": ""
+    },
+    {
+      "id": "swing",
+      "name": "Swing",
+      "homepage": "https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/package-summary.html",
+      "repo": "openjdk/jdk",
+      "tags": [
+        "retained-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "GPL-2.0 + Classpath Exception",
+      "icon": ""
+    },
+    {
+      "id": "swt",
+      "name": "SWT",
+      "homepage": "https://www.eclipse.org/swt/",
+      "repo": "eclipse-platform/eclipse.platform.swt",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "EPL-2.0",
+      "icon": "eclipse.svg"
+    }
+  ]
+}

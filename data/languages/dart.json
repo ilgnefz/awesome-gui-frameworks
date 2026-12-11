@@ -1,0 +1,26 @@
+{
+  "id": "dart",
+  "name": "Dart",
+  "color": "#00b4ab",
+  "frameworks": [
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "homepage": "https://flutter.dev/",
+      "repo": "flutter/flutter",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web",
+        "embedded"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "flutter.svg"
+    }
+  ]
+}

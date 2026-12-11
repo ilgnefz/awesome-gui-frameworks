@@ -1,0 +1,37 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "color": "#0298c3",
+  "frameworks": [
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "prima",
+      "name": "Prima",
+      "homepage": "http://www.prima.eu.org/",
+      "repo": "dk/Prima",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSD-2-Clause",
+      "icon": ""
+    }
+  ]
+}

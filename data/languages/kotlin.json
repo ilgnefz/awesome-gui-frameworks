@@ -1,0 +1,43 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin",
+  "color": "#a97bff",
+  "frameworks": [
+    {
+      "id": "codename-one",
+      "name": "Codename One",
+      "homepage": "https://www.codenameone.com/",
+      "repo": "codenameone/CodenameOne",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "ios",
+        "android",
+        "web"
+      ],
+      "license": "GPL-2.0 + Classpath Exception",
+      "icon": "codename-one.png"
+    },
+    {
+      "id": "compose-multiplatform",
+      "name": "Compose Multiplatform",
+      "homepage": "https://www.jetbrains.com/compose-multiplatform/",
+      "repo": "JetBrains/compose-multiplatform",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "android",
+        "ios",
+        "web",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": "compose-multiplatform.svg"
+    }
+  ]
+}

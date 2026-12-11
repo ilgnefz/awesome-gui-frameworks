@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" height="120px" viewBox="0 0 120 120" width="120px">
+  <defs>
+    <linearGradient id="color-0">
+      <stop offset="0" style="stop-color: #373b44;"/>
+      <stop offset="1" style="stop-color: #4286f4;"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.165363, -0.33355, 0.51942, 0.153652, -106.638138, 141.274347)" gradientUnits="userSpaceOnUse" href="#color-0" id="color-0-0" x1="320.952" x2="320.952" y1="154.364" y2="226.641"/>
+    <linearGradient gradientTransform="matrix(0.287226, -0.279904, 0.351261, 0.215074, -146.389847, 123.894648)" gradientUnits="userSpaceOnUse" href="#color-0" id="color-0-1" x1="303.127" x2="303.127" y1="250.624" y2="314.575"/>
+    <linearGradient id="color-2">
+      <stop offset="0" style="stop-color: rgb(63, 97, 160);"/>
+      <stop offset="0.498" style="stop-color: rgb(0, 167, 206);"/>
+      <stop offset="1" style="stop-color: rgb(30, 124, 94);"/>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(-0.003704, -0.357161, 0.405493, -0.002509, -1.460596, 131.185236)" gradientUnits="userSpaceOnUse" href="#color-2" id="color-2-0" x1="221.204" x2="221.204" y1="65.362" y2="216.348"/>
+    <linearGradient gradientTransform="matrix(-0.012551, -0.357041, 0.389648, -0.008174, -62.645741, 170.38415)" gradientUnits="userSpaceOnUse" href="#color-2" id="color-2-1" x1="211.336" x2="211.336" y1="257.508" y2="367.498"/>
+  </defs>
+  <path d="M 30.505 102.516 C 30.271 102.516 35.324 93.322 39.418 90.398 C 46.007 85.691 38.135 87.706 38.135 87.706 L 59.375 104.71 C 59.375 104.71 49.573 110.851 40.395 109.899 C 31.584 108.985 30.505 102.516 30.505 102.516 Z" style="stroke: rgb(0, 0, 0); fill: url(#color-0-1); stroke-width: 0px;"/>
+  <path d="M 29.109 63.865 L 35.804 49.289 C 35.804 49.289 36.967 54.137 44.887 56.862 C 53.247 59.738 60.701 59.019 66.391 59.546 C 72.756 60.138 72.978 63.292 72.978 63.292 L 59.888 72.248 C 59.888 72.248 50.263 73.718 40.874 70.75 C 30.13 67.355 29.109 63.865 29.109 63.865 Z" style="stroke: rgb(0, 0, 0); fill: url(#color-0-0); stroke-width: 0px;"/>
+  <path d="M 72.984 63.25 L 72.671 79.686 C 65.589 80.427 52.882 84.342 45.95 88.82 C 35.205 95.761 30.495 102.654 30.495 102.532 C 30.495 102.316 30.303 91.545 30.303 91.545 C 30.261 90.52 28.982 84.939 43.255 74.23 C 56.794 64.071 71.583 63.185 72.984 63.25 Z" style="stroke: rgb(0, 0, 0); stroke-width: 0px; fill: url(#color-2-1);"/>
+  <path d="M 90.9 10.008 L 90.778 31.536 C 65.021 34.102 54.708 38.524 44.963 45.88 C 33.294 54.691 29.1 64.049 29.1 63.926 C 29.1 63.711 29.636 44.321 29.636 44.321 C 29.916 39.32 39.747 26.229 57.308 17.853 C 73.649 10.06 89.498 9.943 90.9 10.008 Z" style="stroke-width: 0px; stroke-linecap: round; stroke-linejoin: round; stroke: rgb(0, 0, 0); fill: url(#color-2-0);"/>
+</svg>

@@ -1,0 +1,198 @@
+{
+  "id": "c",
+  "name": "C",
+  "color": "#555555",
+  "frameworks": [
+    {
+      "id": "core-ui",
+      "name": "Core UI",
+      "homepage": "https://ghboke.github.io/core-ui/",
+      "repo": "ghboke/core-ui",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows"
+      ],
+      "license": "MIT",
+      "icon": "cure-ui.svg"
+    },
+    {
+      "id": "cui",
+      "name": "CUI",
+      "homepage": "https://yappologistic.github.io/CUI/",
+      "repo": "yappologistic/CUI",
+      "tags": [
+        "immediate-mode",
+        "native",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "cui.svg"
+    },
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "iup",
+      "name": "IUP",
+      "homepage": "https://www.tecgraf.puc-rio.br/iup/",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "license": "MIT",
+      "icon": "iup.png"
+    },
+    {
+      "id": "lcui",
+      "name": "LCUI",
+      "homepage": "https://lcui.dev/",
+      "repo": "lc-soft/LCUI",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "MIT",
+      "icon": "lcui.png"
+    },
+    {
+      "id": "libagar",
+      "name": "LibAgar",
+      "homepage": "https://libagar.org/",
+      "repo": "JulNadeauCA/libagar",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "BSD-2-Clause",
+      "icon": "agar.png"
+    },
+    {
+      "id": "libui",
+      "name": "Libui",
+      "homepage": "",
+      "repo": "andlabs/libui",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "libui-ng",
+      "name": "Libui-ng",
+      "homepage": "https://libui-ng.github.io/libui-ng/",
+      "repo": "libui-ng/libui-ng",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "lvgl",
+      "name": "LVGL",
+      "homepage": "https://lvgl.io/",
+      "repo": "lvgl/lvgl",
+      "tags": [
+        "retained-mode",
+        "self-rendered",
+        "embedded"
+      ],
+      "license": "MIT",
+      "icon": "lvgl.svg"
+    },
+    {
+      "id": "minigui",
+      "name": "MiniGUI",
+      "homepage": "https://minigui.fmsoft.cn/",
+      "repo": "",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "embedded",
+        "linux",
+        "windows"
+      ],
+      "license": "GPL-3.0 / Commercial",
+      "icon": "minigui.png"
+    },
+    {
+      "id": "nuklear",
+      "name": "Nuklear",
+      "homepage": "https://immediate-mode-ui.github.io/Nuklear",
+      "repo": "Immediate-Mode-UI/Nuklear",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "MIT / Public Domain",
+      "icon": ""
+    },
+    {
+      "id": "webview",
+      "name": "WebView",
+      "repo": "webview/webview",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "webview.png"
+    },
+    {
+      "id": "ymgui",
+      "name": "YMGUI",
+      "homepage": "",
+      "repo": "Yao-Mi/YMGUI",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "embedded",
+        "linux",
+        "windows",
+        "android"
+      ],
+      "license": "Apache-2.0"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "scala",
+  "name": "Scala",
+  "color": "#c22d40",
+  "frameworks": [
+    {
+      "id": "scala-swing",
+      "name": "Scala Swing",
+      "homepage": "https://otfried.org/scala/gui.html",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": ""
+    },
+    {
+      "id": "scalafx",
+      "name": "ScalaFX",
+      "homepage": "https://www.scalafx.org/",
+      "repo": "scalafx/scalafx",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "",
+      "icon": "scalafx.png"
+    },
+    {
+      "id": "scalaui",
+      "name": "ScalaUI",
+      "repo": "lolgab/scalaui",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    }
+  ]
+}

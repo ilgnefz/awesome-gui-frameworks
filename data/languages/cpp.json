@@ -1,0 +1,455 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "color": "#f34b7d",
+  "frameworks": [
+    {
+      "id": "boost-ui",
+      "name": "Boost.UI",
+      "homepage": "https://kosenko.github.io/boost.ui/",
+      "repo": "kosenko/ui",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSL-1.0"
+    },
+    {
+      "id": "cegui",
+      "name": "CEGUI",
+      "homepage": "https://cegui.org.uk/",
+      "repo": "",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "MIT",
+      "icon": "cegui.png"
+    },
+    {
+      "id": "copperspice",
+      "name": "CopperSpice",
+      "homepage": "https://www.copperspice.com/",
+      "repo": "copperspice/copperspice",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "",
+      "icon": "copperspice.png"
+    },
+    {
+      "id": "dear-imgui",
+      "name": "Dear ImGui",
+      "homepage": "https://www.dearimgui.com/",
+      "repo": "ocornut/imgui",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "dui",
+      "name": "DUI",
+      "homepage": "",
+      "repo": "xland/DUI",
+      "tags": [
+        "self-rendered",
+        "windows"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "duilib",
+      "name": "Duilib",
+      "homepage": "",
+      "repo": "duilib/duilib",
+      "tags": [
+        "self-rendered",
+        "windows"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "elements",
+      "name": "Elements",
+      "homepage": "http://cycfi.github.io/elements/",
+      "repo": "cycfi/elements",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "",
+      "icon": "elements.png"
+    },
+    {
+      "id": "fltk",
+      "name": "FLTK",
+      "homepage": "https://www.fltk.org/",
+      "repo": "fltk/fltk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "LGPL-2.0-or-later",
+      "icon": "fltk.png"
+    },
+    {
+      "id": "fox-toolkit",
+      "name": "Fox Toolkit",
+      "homepage": "http://fox-toolkit.org/",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "LGPL-2.1"
+    },
+    {
+      "id": "glint",
+      "name": "Glint",
+      "homepage": "https://superkraft.io/",
+      "repo": "superkraft-io/glint",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": ""
+    },
+    {
+      "id": "glui",
+      "name": "GLUI",
+      "homepage": "",
+      "repo": "libglui/glui",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Zlib"
+    },
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "gtkmm",
+      "name": "Gtkmm",
+      "homepage": "https://gtkmm.org/",
+      "repo": "GNOME/gtkmm",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": ""
+    },
+    {
+      "id": "guilite",
+      "name": "GuiLite",
+      "homepage": "",
+      "repo": "idea4good/GuiLite",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "embedded",
+        "windows",
+        "linux",
+        "macos",
+        "android"
+      ],
+      "license": "Apache-2.0",
+      "icon": "gui-lite.png"
+    },
+    {
+      "id": "gwork",
+      "name": "GWork",
+      "homepage": "https://billyquith.github.io/GWork/",
+      "repo": "billyquith/GWork",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "gwork.png",
+      "status": "archived"
+    },
+    {
+      "id": "juce",
+      "name": "JUCE",
+      "homepage": "https://juce.com/",
+      "repo": "juce-framework/JUCE",
+      "tags": [
+        "retained-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "ios",
+        "android"
+      ],
+      "license": "AGPL-3.0 / Commercial",
+      "icon": "juce.svg"
+    },
+    {
+      "id": "lgi",
+      "name": "Lgi",
+      "homepage": "https://www.memecode.com/lgi/",
+      "repo": "memecode/lgi",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "LGPL-2.1"
+    },
+    {
+      "id": "mfc",
+      "name": "MFC",
+      "homepage": "https://learn.microsoft.com/zh-cn/cpp/mfc/mfc-desktop-applications?view=msvc-180",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows"
+      ],
+      "license": "Commercial",
+      "icon": "microsoft.png"
+    },
+    {
+      "id": "nana",
+      "name": "Nana",
+      "homepage": "https://nana.acemind.cn/",
+      "repo": "cnjinhao/nana",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSL-1.0"
+    },
+    {
+      "id": "nanogui",
+      "name": "NanoGUI",
+      "homepage": "",
+      "repo": "mitsuba-renderer/nanogui",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "nanogui.png"
+    },
+    {
+      "id": "neogfx",
+      "name": "NeoGFX",
+      "homepage": "https://neogfx.org/",
+      "repo": "",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "",
+      "icon": "neogfx.png"
+    },
+    {
+      "id": "qt",
+      "name": "Qt",
+      "homepage": "https://www.qt.io/",
+      "repo": "qt/qtbase",
+      "tags": [
+        "retained-mode",
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "embedded"
+      ],
+      "license": "LGPL-3.0 / Commercial",
+      "icon": "https://cdn.simpleicons.org/qt"
+    },
+    {
+      "id": "sciter",
+      "name": "Sciter",
+      "homepage": "https://sciter.com/",
+      "repo": "",
+      "tags": [
+        "self-rendered",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Commercial",
+      "icon": "sciter.png"
+    },
+    {
+      "id": "sfgui",
+      "name": "SFGUI",
+      "homepage": "",
+      "repo": "TankOs/SFGUI",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Zlib"
+    },
+    {
+      "id": "slint",
+      "name": "Slint",
+      "homepage": "https://slint.dev/",
+      "repo": "slint-ui/slint",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "GPL-3.0 / Commercial",
+      "icon": "slint.png"
+    },
+    {
+      "id": "soui",
+      "name": "SOUI",
+      "homepage": "https://www.soui.com.cn/",
+      "repo": "soui4/soui",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "ios",
+        "android",
+        "web",
+        "embedded"
+      ],
+      "license": "Custom",
+      "icon": "soui.png"
+    },
+    {
+      "id": "tgui",
+      "name": "TGUI",
+      "homepage": "https://tgui.eu/",
+      "repo": "texus/TGUI",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Zlib"
+    },
+    {
+      "id": "upp",
+      "name": "U++",
+      "homepage": "https://www.ultimatepp.org/",
+      "repo": "ultimatepp/ultimatepp",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSD-2-Clause",
+      "icon": "upp.png"
+    },
+    {
+      "id": "webview",
+      "name": "WebView",
+      "repo": "webview/webview",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "webview.png"
+    },
+    {
+      "id": "wxwidgets",
+      "name": "wxWidgets",
+      "homepage": "https://www.wxwidgets.org/",
+      "repo": "wxWidgets/wxWidgets",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "wxWindows",
+      "icon": "wxwidgets.png"
+    }
+  ]
+}

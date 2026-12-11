@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="color-scheme" content="dark light">
+  <title>Awesome GUI Frameworks</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23081020'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' font-family='sans-serif' font-weight='bold' fill='url(%23g)'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content" data-i18n="skip">跳到内容</a>
+
+  <div class="app-shell">
+
+    <!-- ============ 左侧固定导航 ============ -->
+    <aside class="sidebar" id="sidebar" data-i18n-aria="sidebarAria" aria-label="站点导航与筛选">
+      <div class="sidebar-scroll">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h2>GUI <span>INDEX</span></h2>
+            <p id="site-subtitle"></p>
+          </div>
+          <button id="sidebar-close" class="sidebar-close" type="button"
+                  data-i18n-aria="sidebarClose" aria-label="关闭导航与筛选">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <input id="search" type="search" autocomplete="off" spellcheck="false"
+                 data-i18n-placeholder="searchPlaceholder" placeholder="搜索"
+                 data-i18n-aria="searchAria" aria-label="搜索框架、语言或标签">
+          <kbd>/</kbd>
+        </label>
+
+        <div class="sidebar-controls">
+          <div class="sort-select" id="sort-select">
+            <button id="sort-trigger" class="sort-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"
+                    data-i18n-aria="sortAria" aria-label="排序方式">
+              <span class="sort-icon" aria-hidden="true">↕</span>
+              <span class="sort-label" id="sort-label" data-i18n="sortDefault">默认顺序</span>
+              <span class="sort-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="sort-menu" id="sort-menu" role="listbox" data-i18n-aria="sortAria" aria-label="排序方式" hidden>
+              <li role="option" tabindex="-1" data-value="default" aria-selected="true"><span class="sort-opt-label" data-i18n="sortDefault">默认顺序</span><span class="sort-opt-hint" data-i18n="sortDefaultHint">按语言分组</span></li>
+              <li role="option" tabindex="-1" data-value="stars" aria-selected="false"><span class="sort-opt-label" data-i18n="sortStars">Star 从高到低</span><span class="sort-opt-hint" data-i18n="sortStarsHint">数字加载后生效</span></li>
+            </ul>
+          </div>
+          <button id="refresh-stars" class="btn btn-icon" type="button"
+                  data-i18n-title="refreshTitle" title="仅重新获取 Star"
+                  data-i18n-aria="refreshAria" aria-label="刷新 Star">↻</button>
+        </div>
+
+        <details class="filter-details" id="filter-details" open>
+          <summary class="side-heading"><span data-i18n="filterTitle">筛选</span><span class="side-hint" data-i18n="filterMulti">可多选</span></summary>
+          <div id="filters" class="filters" role="group" data-i18n-aria="filterAria" aria-label="按标签筛选"></div>
+        </details>
+
+        <div class="side-section lang-section">
+          <div class="side-heading"><span data-i18n="langTitle">语言</span><span class="side-hint" id="lang-total"></span></div>
+          <nav id="lang-nav" class="lang-nav" data-i18n-aria="navAria" aria-label="语言导航"></nav>
+        </div>
+
+        <div class="sidebar-foot">
+          <p id="footer-note"></p>
+          <p class="star-status" id="star-status" role="status"></p>
+          <p class="footer-tech" id="footer-data" data-i18n-html="footerData"></p>
+          <p class="footer-tech footer-hint" data-i18n="footerHint"></p>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ============ 右侧内容 ============ -->
+    <div class="main-column">
+      <header class="site-header">
+        <!-- 顶栏：移动端是抽屉开关 + 三个操作同一行；桌面端只有右侧三件套 -->
+        <div class="header-bar">
+          <!-- 移动端：侧边栏以抽屉形式收起，用这个按钮打开 -->
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button"
+                  aria-controls="sidebar" aria-expanded="false"
+                  data-i18n-aria="sidebarToggle" aria-label="打开导航与筛选">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+          <!-- 右上角：语言下拉 + 主题切换 + 本项目 GitHub -->
+          <div class="top-actions">
+            <div class="locale-select" id="locale-select">
+              <button id="locale-trigger" class="locale-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"
+                      data-i18n-aria="localeLabel" aria-label="界面语言">
+                <span class="locale-label" id="locale-label">简</span>
+                <span class="locale-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="locale-menu" id="locale-menu" role="listbox" data-i18n-aria="localeLabel" aria-label="界面语言" hidden>
+                <li role="option" tabindex="-1" data-value="zh-CN" aria-selected="true"><span lang="zh-CN">简体中文</span></li>
+                <li role="option" tabindex="-1" data-value="zh-TW" aria-selected="false"><span lang="zh-TW">繁體中文</span></li>
+                <li role="option" tabindex="-1" data-value="en" aria-selected="false"><span lang="en">English</span></li>
+              </ul>
+            </div>
+            <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="切换深浅色主题">☀</button>
+            <a id="repo-link" class="btn btn-icon btn-github"
+               href="https://github.com/ilgnefz/awesome-gui-frameworks"
+               target="_blank" rel="noopener noreferrer"
+               data-i18n-aria="repoAria" aria-label="在 GitHub 上打开本项目仓库">
+              <span class="icon-github" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="100" cy="100" r="86"></circle>
+            <circle cx="100" cy="100" r="62"></circle>
+            <ellipse cx="100" cy="100" rx="30" ry="86"></ellipse>
+            <ellipse cx="100" cy="100" rx="58" ry="86"></ellipse>
+            <line x1="14" y1="100" x2="186" y2="100"></line>
+            <path d="M28 55 Q100 100 172 55"></path>
+            <path d="M28 145 Q100 100 172 145"></path>
+            <circle cx="100" cy="14" r="3" fill="currentColor" stroke="none"></circle>
+            <circle cx="172" cy="100" r="3" fill="currentColor" stroke="none"></circle>
+            <circle cx="62" cy="158" r="3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+
+        <div class="eyebrow"><span class="live-dot"></span> <span data-i18n="eyebrow">CURATED INDEX</span> <span class="eyebrow-sep">/</span> <span id="hero-updated"></span></div>
+        <h1 id="site-title">Awesome GUI Frameworks</h1>
+        <p id="site-description"></p>
+
+        <div class="hero-actions">
+          <span class="hero-tip" data-i18n="heroTip">按 / 快速搜索 · 卡片链接新窗口打开</span>
+        </div>
+
+        <div class="stats" id="stats"></div>
+      </header>
+
+      <main id="content" tabindex="-1" data-i18n-aria="mainAria" aria-label="内容">
+        <div class="loading" id="loading" data-i18n="loading">正在读取 data/frameworks.json …</div>
+      </main>
+    </div>
+  </div>
+
+  <button id="back-to-top" class="back-to-top" type="button"
+          data-i18n-title="backToTop" data-i18n-aria="backToTop"
+          title="回到顶部" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>

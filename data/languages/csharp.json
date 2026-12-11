@@ -1,0 +1,186 @@
+{
+  "id": "csharp",
+  "name": "C# / .NET",
+  "color": "#68217a",
+  "frameworks": [
+    {
+      "id": "net-maui",
+      "name": ".NET MAUI",
+      "homepage": "https://dotnet.microsoft.com/apps/maui",
+      "repo": "dotnet/maui",
+      "tags": [
+        "native",
+        "declarative",
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "license": "MIT",
+      "icon": ".net.png"
+    },
+    {
+      "id": "avalonia",
+      "name": "Avalonia",
+      "homepage": "https://avaloniaui.net/",
+      "repo": "AvaloniaUI/Avalonia",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "avalonia.svg"
+    },
+    {
+      "id": "console-gui",
+      "name": "ConsoleGUI",
+      "repo": "TomaszRewak/C-sharp-console-gui-framework",
+      "tags": [
+        "self-rendered",
+        "immediate-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "eto-forms",
+      "name": "Eto.Forms",
+      "repo": "picoe/Eto",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "eto.forms.svg"
+    },
+    {
+      "id": "photino",
+      "name": "Photino",
+      "homepage": "https://www.tryphotino.io/",
+      "repo": "tryphotino/photino.NET",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": "photino.png"
+    },
+    {
+      "id": "spectre-console",
+      "name": "Spectre.Console",
+      "homepage": "https://spectreconsole.net/",
+      "repo": "spectreconsole/spectre.console",
+      "tags": [
+        "self-rendered",
+        "immediate-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "spectreconsole.png"
+    },
+    {
+      "id": "terminal.gui",
+      "name": "Terminal.Gui",
+      "homepage": "https://tui-cs.github.io/Terminal.Gui/",
+      "repo": "tui-cs/Terminal.Gui",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "terminal.gui.png"
+    },
+    {
+      "id": "uno-platform",
+      "name": "Uno Platform",
+      "homepage": "https://platform.uno/",
+      "repo": "unoplatform/uno",
+      "tags": [
+        "native",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "Apache-2.0",
+      "icon": "uno-platform.png"
+    },
+    {
+      "id": "uwp",
+      "name": "UWP",
+      "homepage": "https://learn.microsoft.com/windows/uwp/",
+      "tags": [
+        "native",
+        "retained-mode",
+        "declarative",
+        "windows"
+      ],
+      "license": "",
+      "status": "archived",
+      "icon": "microsoft.png"
+    },
+    {
+      "id": "windows-forms",
+      "name": "Windows Forms",
+      "homepage": "https://learn.microsoft.com/dotnet/desktop/winforms/",
+      "repo": "dotnet/winforms",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows"
+      ],
+      "license": "MIT",
+      "icon": ".net.png"
+    },
+    {
+      "id": "winui",
+      "name": "WinUI",
+      "homepage": "https://learn.microsoft.com/windows/apps/winui/",
+      "repo": "microsoft/microsoft-ui-xaml",
+      "tags": [
+        "native",
+        "retained-mode",
+        "declarative",
+        "windows"
+      ],
+      "license": "MIT",
+      "icon": "winui.png"
+    },
+    {
+      "id": "wpf",
+      "name": "WPF",
+      "homepage": "https://learn.microsoft.com/dotnet/desktop/wpf/",
+      "repo": "dotnet/wpf",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows"
+      ],
+      "license": "MIT",
+      "icon": ".net.png"
+    }
+  ]
+}

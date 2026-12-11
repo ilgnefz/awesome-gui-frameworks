@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新增条目 · Awesome GUI Frameworks</title>
+<style>
+:root {
+  --bg: #05070f;
+  --panel: rgba(16, 24, 42, .72);
+  --panel-solid: #101828;
+  --field: rgba(8, 13, 26, .72);
+  --border: rgba(148, 163, 184, .16);
+  --border-strong: rgba(148, 163, 184, .32);
+  --text: #eef4ff;
+  --text-soft: #a6b5cf;
+  --text-muted: #6c7d99;
+  --accent: #5b8cff;
+  --accent-2: #a855f7;
+  --mint: #34e5b0;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --accent-soft: rgba(91, 140, 255, .16);
+  --shadow: 0 2px 10px rgba(0, 0, 0, .35), 0 18px 40px -22px rgba(0, 0, 0, .8);
+  --radius: 16px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f6fc;
+    --panel: rgba(255, 255, 255, .86);
+    --panel-solid: #ffffff;
+    --field: #f7f9fe;
+    --border: rgba(15, 23, 42, .10);
+    --border-strong: rgba(15, 23, 42, .20);
+    --text: #0f172a;
+    --text-soft: #475569;
+    --text-muted: #8290a8;
+    --accent: #2563eb;
+    --accent-2: #7c3aed;
+    --mint: #0d9f76;
+    --amber: #b45309;
+    --rose: #e11d48;
+    --accent-soft: rgba(37, 99, 235, .10);
+    --shadow: 0 2px 8px rgba(15, 23, 42, .06), 0 16px 36px -24px rgba(15, 23, 42, .45);
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f3f6fc;
+  --panel: rgba(255, 255, 255, .86);
+  --panel-solid: #ffffff;
+  --field: #f7f9fe;
+  --border: rgba(15, 23, 42, .10);
+  --border-strong: rgba(15, 23, 42, .20);
+  --text: #0f172a;
+  --text-soft: #475569;
+  --text-muted: #8290a8;
+  --accent: #2563eb;
+  --accent-2: #7c3aed;
+  --mint: #0d9f76;
+  --amber: #b45309;
+  --rose: #e11d48;
+  --accent-soft: rgba(37, 99, 235, .10);
+  --shadow: 0 2px 8px rgba(15, 23, 42, .06), 0 16px 36px -24px rgba(15, 23, 42, .45);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
+  font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 12% -10%, rgba(59, 130, 246, .18), transparent 70%),
+    radial-gradient(700px 420px at 92% 0%, rgba(168, 85, 247, .14), transparent 70%);
+  background-attachment: fixed;
+}
+h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -.01em; }
+code, pre, .mono { font-family: var(--mono); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; padding: 20px clamp(16px, 3vw, 40px) 6px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.brand h1 { font-size: 17px; }
+.brand .ver { color: var(--text-muted); font-size: 12px; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.theme-toggle {
+  width: 34px; height: 34px; padding: 0; border-radius: 10px;
+  display: inline-grid; place-items: center; font-size: 14px; line-height: 1;
+  background: var(--panel); color: var(--text-soft); backdrop-filter: blur(12px);
+}
+.stat {
+  padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--panel); color: var(--text-soft); font-size: 12px; backdrop-filter: blur(12px);
+}
+.stat b { color: var(--text); font-weight: 650; }
+
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr);
+  gap: 18px; align-items: start; padding: 10px clamp(16px, 3vw, 40px) 40px;
+}
+@media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+.panel {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--panel); box-shadow: var(--shadow);
+  backdrop-filter: blur(16px); padding: 20px;
+}
+.side { position: sticky; top: 16px; display: grid; gap: 14px; }
+@media (max-width: 980px) { .side { position: static; } }
+
+fieldset { border: 0; padding: 0; margin: 0; }
+legend, .label {
+  display: block; padding: 0; margin-bottom: 7px;
+  font-size: 12.5px; font-weight: 650; color: var(--text-soft); letter-spacing: .01em;
+}
+.req::after { content: " *"; color: var(--rose); }
+.hint { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; }
+.row { display: grid; gap: 12px; margin-bottom: 18px; }
+.row.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 720px) { .row.two { grid-template-columns: 1fr; } }
+
+input[type="text"], input[type="url"], textarea {
+  width: 100%; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--field); color: var(--text);
+  font: inherit; font-size: 13.5px; transition: border-color .16s, box-shadow .16s;
+}
+textarea { min-height: 84px; resize: vertical; line-height: 1.55; }
+input:focus, textarea:focus {
+  outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* 与站点一致的自绘下拉（替代原生 select） */
+.dropdown { position: relative; }
+.dd-trigger {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; border-radius: 10px; text-align: left;
+  border: 1px solid var(--border-strong); background: var(--field); color: var(--text);
+  font: inherit; font-size: 13.5px; font-weight: 400; cursor: pointer; transition: border-color .16s, box-shadow .16s;
+}
+.dd-trigger:hover { border-color: var(--accent); transform: none; }
+.dd-trigger > span {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.dd-trigger[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dd-trigger:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dd-caret {
+  width: 0; height: 0; flex: none; border-left: 4.5px solid transparent; border-right: 4.5px solid transparent;
+  border-top: 5px solid var(--text-muted); transition: transform .18s;
+}
+.dd-trigger[aria-expanded="true"] .dd-caret { transform: rotate(180deg); }
+.dd-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 40;
+  margin: 0; padding: 5px; list-style: none; max-height: 268px; overflow: auto;
+  border: 1px solid var(--border-strong); border-radius: 11px;
+  background: var(--panel-solid); box-shadow: var(--shadow);
+}
+.dd-menu li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 10px; border-radius: 7px; font-size: 13px; color: var(--text-soft); cursor: pointer;
+}
+.dd-menu li:hover, .dd-menu li.is-active { background: var(--accent-soft); color: var(--text); }
+.dd-menu li[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+.dd-menu li[aria-selected="true"]::after { content: "✓"; font-size: 12px; }
+.dd-menu .dd-count { color: var(--text-muted); font-size: 11.5px; font-weight: 400; }
+.dd-menu li.dd-empty { color: var(--text-muted); cursor: default; background: none; }
+.dd-menu li.dd-empty:hover { background: none; color: var(--text-muted); }
+
+/* 自绘细滚动条：去掉系统默认的方框与箭头 */
+html, .dd-menu, pre.out, textarea {
+  scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+}
+:is(html, .dd-menu, pre.out, textarea)::-webkit-scrollbar { width: 9px; height: 9px; }
+:is(html, .dd-menu, pre.out, textarea)::-webkit-scrollbar-track { background: transparent; }
+:is(html, .dd-menu, pre.out, textarea)::-webkit-scrollbar-thumb {
+  background: var(--border-strong); border: 2px solid transparent;
+  background-clip: padding-box; border-radius: 999px;
+}
+:is(html, .dd-menu, pre.out, textarea)::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted); border: 2px solid transparent; background-clip: padding-box;
+}
+:is(html, .dd-menu, pre.out, textarea)::-webkit-scrollbar-button { display: none; }
+:is(html, .dd-menu, pre.out, textarea)::-webkit-scrollbar-corner { background: transparent; }
+
+/* 许可：可下拉挑已有值，也可直接输入自定义值 */
+.combo { position: relative; }
+.combo input { padding-right: 36px; }
+.combo-toggle {
+  position: absolute; top: 50%; right: 5px; transform: translateY(-50%);
+  width: 26px; height: 26px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 7px; background: transparent; color: var(--text-muted);
+  cursor: pointer; transition: background .16s, color .16s;
+}
+.combo .combo-toggle:hover:not(:disabled) {
+  background: var(--accent-soft); color: var(--text); border: 0; transform: translateY(-50%);
+}
+.combo.is-open .combo-toggle { background: var(--accent-soft); color: var(--text); }
+.combo.is-open .dd-caret { transform: rotate(180deg); }
+
+/* 已选的许可：小圆角标签，点 × 移除 */
+.picked { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.picked[hidden] { display: none; }
+.picked-item {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px 3px 2px 9px; border: 1px solid var(--border-strong);
+  border-radius: 999px; background: var(--accent-soft); color: var(--text);
+  font: 500 11.5px/1.7 var(--mono); max-width: 100%;
+}
+.picked-item > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picked-item button {
+  flex: none; width: 18px; height: 18px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text-soft);
+  font-size: 13px; line-height: 1; cursor: pointer;
+}
+.picked-item button:hover { background: rgba(251, 113, 133, .16); color: var(--rose); border: 0; }
+.picked-item button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.picked-item.is-primary { border-color: var(--accent); }
+.picked-item.is-primary > span::before {
+  content: "主"; margin-right: 4px; padding: 0 4px; border-radius: 4px;
+  background: var(--accent); color: var(--panel-solid); font-size: 10px; font-weight: 600; line-height: 1.5;
+}
+
+/* 多选菜单：勾在左侧，名称占中间，条数靠右 */
+.dd-menu.multi li { justify-content: flex-start; gap: 7px; }
+.dd-menu.multi li[aria-selected="true"]::after { content: none; }
+.dd-menu li .dd-check { flex: none; width: 11px; color: var(--accent); font-size: 11.5px; opacity: 0; }
+.dd-menu li.multi-on .dd-check { opacity: 1; }
+.dd-menu li .dd-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+input.bad, textarea.bad { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(251, 113, 133, .14); }
+input.mono { font-family: var(--mono); font-size: 13px; }
+
+.tag-group { margin-bottom: 14px; }
+.tag-group h3 {
+  display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px;
+  font-size: 12.5px; color: var(--text-soft);
+}
+.tag-group h3 span { color: var(--text-muted); font-weight: 400; font-size: 11.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  background: var(--field); color: var(--text-soft); font-size: 12.5px;
+  cursor: pointer; transition: .16s;
+}
+.chip span::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--tag, var(--text-muted)); opacity: .55;
+}
+.chip span:hover { color: var(--text); border-color: var(--accent); }
+.chip input:checked + span {
+  color: var(--text); border-color: transparent;
+  background: linear-gradient(120deg, rgba(91, 140, 255, .28), rgba(168, 85, 247, .24));
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.chip input:checked + span::before { opacity: 1; }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.actions { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; padding-top: 4px; }
+button {
+  font: inherit; font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--field); color: var(--text);
+  cursor: pointer; transition: .16s;
+}
+button:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary {
+  border: 0; color: #fff;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 20px -8px var(--accent);
+}
+button.ghost { background: transparent; }
+.files-hint { margin-left: auto; color: var(--text-muted); font-size: 12px; }
+
+.side section + section { border-top: 1px solid var(--border); padding-top: 13px; margin-top: 13px; }
+.side h2 { font-size: 12.5px; color: var(--text-soft); margin-bottom: 9px; letter-spacing: .02em; }
+
+.preview {
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
+  background: var(--panel-solid);
+}
+.preview .name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.preview .name b { font-size: 14.5px; }
+.badge {
+  padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 650;
+  border: 1px solid var(--border-strong); color: var(--text-soft); background: var(--field);
+}
+.badge.lic-permissive { color: var(--mint); border-color: rgba(52, 229, 176, .35); }
+.badge.lic-copyleft { color: var(--accent); border-color: rgba(91, 140, 255, .35); }
+.badge.lic-commercial { color: var(--amber); border-color: rgba(251, 191, 36, .35); }
+.badge.lic-unknown { color: var(--text-muted); }
+.badge.status { color: var(--amber); border-color: rgba(251, 191, 36, .30); }
+.preview .desc { margin: 8px 0 0; color: var(--text-soft); font-size: 12.6px; }
+.preview .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.preview .tags span {
+  padding: 2px 8px; border-radius: 999px; font-size: 11px;
+  background: var(--field); border: 1px solid var(--border); color: var(--text-soft);
+}
+.preview .links { margin-top: 9px; color: var(--text-muted); font-size: 11.5px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.checks { display: grid; gap: 6px; }
+.check { display: flex; gap: 8px; font-size: 12.4px; line-height: 1.5; }
+.check i { font-style: normal; flex: none; width: 14px; text-align: center; }
+.check.err { color: var(--rose); }
+.check.note { color: var(--amber); }
+.check.ok { color: var(--mint); }
+
+.filelist { display: grid; gap: 5px; font-size: 12.2px; color: var(--text-soft); }
+.filelist code { color: var(--text); }
+.filelist .n { color: var(--text-muted); }
+
+pre.out {
+  margin: 0; padding: 11px 12px; border-radius: 11px; max-height: 220px; overflow: auto;
+  background: var(--field); border: 1px solid var(--border);
+  font-size: 11.8px; line-height: 1.55; color: var(--text-soft); white-space: pre-wrap;
+}
+pre.out.error { color: var(--rose); border-color: rgba(251, 113, 133, .35); }
+pre.out.ok { color: var(--mint); border-color: rgba(52, 229, 176, .30); }
+.placeholder { color: var(--text-muted); font-size: 12.4px; }
+
+/* 界面语言切换：与站点同一套自绘下拉，只是更窄一点，和主题按钮并排 */
+.locale-pick { position: relative; }
+.dd-trigger.locale-trigger {
+  width: auto; min-width: 62px; height: 34px; padding: 0 9px; gap: 6px;
+  font-size: 12.5px; font-weight: 600; background: var(--panel);
+}
+.dd-menu.locale-menu { left: auto; right: 0; min-width: 146px; width: max-content; max-width: 220px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <h1 data-i18n="h1">新增框架条目</h1>
+    <span class="ver" data-i18n="tagline">本地编辑器 · 源文件与文案一次写入</span>
+  </div>
+  <div class="stats" id="stats">
+    <span class="stat" data-i18n="reading">正在读取数据…</span>
+    <div class="locale-pick">
+      <button type="button" class="dd-trigger locale-trigger" id="locale-trigger"
+              aria-haspopup="listbox" aria-expanded="false"
+              data-i18n-aria="localeLabel" aria-label="界面语言">
+        <span id="locale-value">简</span><i class="dd-caret" aria-hidden="true"></i>
+      </button>
+      <ul class="dd-menu locale-menu" id="locale-menu" role="listbox"
+          data-i18n-aria="localeLabel" aria-label="界面语言" hidden></ul>
+    </div>
+    <button class="theme-toggle" type="button" id="theme-toggle"
+            data-i18n-aria="themeToggle" data-i18n-title="themeToggle"
+            aria-label="切换深浅色主题" title="切换深浅色主题">☀</button>
+  </div>
+</header>
+
+<main class="layout">
+  <form class="panel" id="form" autocomplete="off" novalidate>
+    <div class="row two">
+      <fieldset>
+        <label class="label req" id="lang-label-text" data-i18n="labelLanguages">语言（可多个）</label>
+        <div class="dropdown">
+          <button type="button" class="dd-trigger" id="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lang-label-text lang-value">
+            <span id="lang-value">正在读取…</span><i class="dd-caret" aria-hidden="true"></i>
+          </button>
+          <ul class="dd-menu multi" id="lang-menu" role="listbox" aria-multiselectable="true" aria-labelledby="lang-label-text" hidden></ul>
+        </div>
+        <div class="picked" id="lang-picked" hidden></div>
+        <p class="hint" data-i18n-html="langHint">勾选的语言都会写入同一条目。</p>
+      </fieldset>
+      <fieldset>
+        <label class="label req" for="name" data-i18n="labelName">名称</label>
+        <input id="name" type="text" placeholder="Egui" required>
+        <p class="hint" data-i18n="nameHint">首字母会自动大写</p>
+      </fieldset>
+    </div>
+
+    <div class="row two">
+      <fieldset>
+        <label class="label req" for="id" data-i18n="labelId">稳定 id</label>
+        <input id="id" class="mono" type="text" placeholder="egui" required>
+        <p class="hint" data-i18n="idHint">小写 + 连字符</p>
+      </fieldset>
+      <fieldset>
+        <label class="label" for="license" data-i18n="labelLicense">许可（可多个）</label>
+        <div class="combo" id="license-combo">
+          <input id="license" class="mono" type="text"
+                 data-i18n-ph="licensePlaceholder" placeholder="输入或选已有的，回车添加"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false"
+                 aria-haspopup="listbox" aria-controls="license-menu" autocomplete="off">
+          <button class="combo-toggle" type="button" id="license-toggle" tabindex="-1"
+                  data-i18n-aria="licenseToggle" data-i18n-title="licenseToggle"
+                  aria-label="从已有许可中选择" title="从已有许可中选择">
+            <i class="dd-caret" aria-hidden="true"></i>
+          </button>
+          <ul class="dd-menu" id="license-menu" role="listbox" data-i18n-aria="licenseMenu" aria-label="已有许可" hidden></ul>
+        </div>
+        <div class="picked" id="license-picked" hidden></div>
+        <p class="hint" data-i18n-html="licenseHint">可加多个许可。</p>
+      </fieldset>
+    </div>
+
+    <div class="row two">
+      <fieldset>
+        <label class="label" for="homepage" data-i18n="labelHomepage">官网</label>
+        <input id="homepage" type="text" placeholder="https://example.com/">
+        <p class="hint" data-i18n="homepageHint">可留空</p>
+      </fieldset>
+      <fieldset>
+        <label class="label" for="repo" data-i18n="labelRepo">代码仓库</label>
+        <input id="repo" class="mono" type="text" data-i18n-ph="repoPlaceholder" placeholder="owner/repo 或 https://…">
+        <p class="hint" data-i18n="repoHint">GitHub 写 owner/repo</p>
+      </fieldset>
+    </div>
+
+    <div class="row two">
+      <fieldset>
+        <label class="label" id="status-label" data-i18n="labelStatus">状态</label>
+        <div class="dropdown">
+          <button type="button" class="dd-trigger" id="status-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="status-label status-value">
+            <span id="status-value">正常维护</span><i class="dd-caret" aria-hidden="true"></i>
+          </button>
+          <ul class="dd-menu" id="status-menu" role="listbox" aria-labelledby="status-label" hidden></ul>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="label" for="icon" data-i18n="labelIcon">图标</label>
+        <input id="icon" class="mono" type="text" data-i18n-ph="iconPlaceholder"
+               placeholder="留空，或 assets/icons/ 里的文件名 / 图片 URL">
+        <p class="hint" data-i18n-html="iconHint">放 assets/icons/ 的图片名，或远程图片 URL</p>
+      </fieldset>
+    </div>
+
+    <div class="row">
+      <div class="label req" data-i18n="labelTags">标签</div>
+      <div id="tag-groups"></div>
+      <p class="hint" data-i18n="tagsHint">渲染方式至少一个。</p>
+    </div>
+
+    <div class="row">
+      <div class="label" data-i18n="labelDesc">介绍（可选）</div>
+      <div class="row" style="margin-bottom:10px">
+        <fieldset>
+          <label class="label" for="desc-zh-CN">简体中文</label>
+          <textarea id="desc-zh-CN" data-i18n-ph="descZhCNPlaceholder" placeholder="用一两句话说清它是什么。"></textarea>
+        </fieldset>
+        <fieldset>
+          <label class="label" for="desc-zh-TW">繁體中文</label>
+          <textarea id="desc-zh-TW" data-i18n-ph="descZhTWPlaceholder" placeholder="按台湾技术用语翻译。"></textarea>
+        </fieldset>
+        <fieldset>
+          <label class="label" for="desc-en">English</label>
+          <textarea id="desc-en" data-i18n-ph="descEnPlaceholder" placeholder="One or two sentences."></textarea>
+        </fieldset>
+      </div>
+      <p class="hint" data-i18n="descHint">可以只写一种。</p>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit" id="submit" data-i18n="submit">写入并校验</button>
+      <button class="ghost" type="button" id="reset" data-i18n="reset">清空</button>
+      <span class="files-hint" id="files-hint"></span>
+    </div>
+  </form>
+
+  <aside class="panel side">
+    <section>
+      <h2 data-i18n="previewTitle">卡片预览</h2>
+      <div class="preview" id="preview"></div>
+    </section>
+    <section>
+      <h2 data-i18n="checksTitle">去重与检查</h2>
+      <div class="checks" id="checks"></div>
+    </section>
+    <section>
+      <h2 data-i18n="filesTitle">将写入的文件</h2>
+      <div class="filelist" id="filelist"></div>
+    </section>
+    <section>
+      <h2 data-i18n="outTitle">结果</h2>
+      <pre class="out" id="out">尚未提交。</pre>
+    </section>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const $ = (sel) => document.querySelector(sel);
+
+  /* ---------- 界面文案：三语字典。{name} 这类占位符由 t() 替换 ---------- */
+  const I18N = {
+    'zh-CN': {
+      docTitle: '新增条目 · Awesome GUI Frameworks',
+      h1: '新增框架条目',
+      tagline: '本地编辑器 · 源文件与文案一次写入',
+      reading: '正在读取数据…',
+      localeLabel: '界面语言',
+      themeToggle: '切换深浅色主题',
+      themeToLight: '切换到浅色主题',
+      themeToDark: '切换到深色主题',
+      statLanguages: '语言',
+      statFrameworks: '条目',
+      statTags: '标签',
+      statCount: '{n} 条',
+      labelLanguages: '语言（可多个）',
+      pickLanguage: '请选择语言分区（可多个）',
+      langHint: '勾选的语言都会写入同一条目：每个 <code class="mono">data/languages/&lt;语言&gt;.json</code> 各存一份。',
+      labelName: '名称',
+      nameHint: '首字母会自动大写；品牌固有写法（wxWidgets、.NET MAUI）保持不变',
+      labelId: '稳定 id',
+      idHint: '小写 + 连字符；三语文案靠它对齐，写入后不可改名',
+      labelLicense: '许可（可多个）',
+      licensePlaceholder: '输入或选已有的，回车添加',
+      licenseToggle: '从已有许可中选择',
+      licenseMenu: '已有许可',
+      licenseHint: '下拉里选或直接输入后回车，可加多个；写入时按 <code class="mono">A / B</code> 保存，留空显示「未知」',
+      licenseCount: '{n} 条',
+      licenseEmptyMatch: '没有匹配的已有许可，回车即可添加这段文字',
+      licenseEmpty: '还没有任何许可记录，直接输入即可',
+      labelHomepage: '官网',
+      homepageHint: '可留空；必须 http(s):// 开头',
+      labelRepo: '代码仓库',
+      repoPlaceholder: 'owner/repo 或 https://…',
+      repoHint: 'GitHub 写 owner/repo 可显示 Star；其他平台写完整 http(s) 链接，只做跳转',
+      labelStatus: '状态',
+      statusActive: '正常维护',
+      statusArchived: '已归档',
+      statusBeta: '实验性',
+      labelIcon: '图标',
+      iconPlaceholder: '留空，或 assets/icons/ 里的文件名 / 图片 URL',
+      iconHint: '放 <code class="mono">assets/icons/</code> 的图片名，或远程图片 URL',
+      labelTags: '标签',
+      tagsHint: '渲染方式、编程范式、目标平台各选若干；渲染方式至少一个。',
+      labelDesc: '介绍（可选）',
+      descZhCNPlaceholder: '用一两句话说清它是什么、怎么渲染、适合什么场景。',
+      descZhTWPlaceholder: '按台湾技术用语翻译，不是简单字符转换。',
+      descEnPlaceholder: 'One or two sentences: what it is, how it renders, where it fits.',
+      descHint: '可以只写一种：提交时会自动把它复制到另外两种语言；三份都留空也可以，卡片上就不显示介绍段落。',
+      submit: '写入并校验',
+      reset: '清空',
+      filesHint: '仓库 meta：{repo}',
+      filesHintNone: '未设置',
+      previewTitle: '卡片预览',
+      checksTitle: '去重与检查',
+      filesTitle: '将写入的文件',
+      outTitle: '结果',
+      idle: '尚未提交。',
+      okAll: '没有问题，可以提交',
+      select: '请选择',
+      previewNoName: '（未填名称）',
+      previewNoLang: '未选语言',
+      previewNoHome: '无官网',
+      previewNoRepo: '无仓库',
+      previewNoIcon: '无图标',
+      previewIcon: '图标 {name}',
+      fileAppend: '追加条目并重排序（{lang}）',
+      fileBuild: '构建脚本重新生成',
+      fileI18n: '写入这条框架的介绍',
+      licUnknown: '未知',
+      licPermissive: '宽松许可',
+      licCopyleft: 'Copyleft',
+      licCommercial: '商业 / 闭源',
+      removeAria: '移除 {name}',
+      writeToLangTitle: '把该框架写入这个语言的文件',
+      errNoState: '数据尚未加载',
+      errNoLang: '至少选一个语言分区',
+      errName: '名称不能为空',
+      errId: 'id 不能为空',
+      errIdFormat: 'id 只能用小写字母、数字、连字符',
+      errIdTaken: 'id「{id}」已被 {name}（{lang}）占用',
+      errNameDup: '名称「{name}」与 {other}（{lang}）重复',
+      errRepoFormat: '仓库要写成 owner/repo，或完整的 http(s) URL',
+      errRepoTaken: '仓库 {repo} 已被 {name} 使用',
+      errHomepage: '官网必须以 http(s):// 开头',
+      noteHomeIsRepo: '官网就是 GitHub 仓库页，提交时会留空',
+      noteHomeSame: '官网与已有条目相同',
+      errNoTag: '至少选一个标签',
+      errNoRender: '渲染方式至少要选一个',
+      noteNoPlatform: '没有选目标平台',
+      noteNoDesc: '三份介绍都空 → 卡片上不显示介绍',
+      noteDescCopy: '介绍只写了 {list}，写入时会自动复制给其余语言',
+      noteMultiLang: '多语言：同一条目分别写进 {list} 的语言文件',
+      noteNoLicense: '许可留空 → 卡片显示「未知」',
+      noteMultiLicense: '多个许可用「 / 」连接，会写成「{text}」',
+      writing: '正在写入并校验…',
+      writeFail: '请求失败：{msg}',
+      loadFail: '读取数据失败：{msg}',
+      loadFailHint: '请确认用 python scripts/editor.py 启动，而不是双击打开本文件。',
+    },
+    'zh-TW': {
+      docTitle: '新增條目 · Awesome GUI Frameworks',
+      h1: '新增框架條目',
+      tagline: '本地編輯器 · 來源檔與文案一次寫入',
+      reading: '正在讀取資料…',
+      localeLabel: '介面語言',
+      themeToggle: '切換深淺色主題',
+      themeToLight: '切換到淺色主題',
+      themeToDark: '切換到深色主題',
+      statLanguages: '語言',
+      statFrameworks: '條目',
+      statTags: '標籤',
+      statCount: '{n} 條',
+      labelLanguages: '語言（可多個）',
+      pickLanguage: '請選擇語言分區（可多個）',
+      langHint: '勾選的語言都會寫入同一條目：每個 <code class="mono">data/languages/&lt;語言&gt;.json</code> 各存一份。',
+      labelName: '名稱',
+      nameHint: '首字母會自動大寫；品牌既有寫法（wxWidgets、.NET MAUI）維持不變',
+      labelId: '穩定 id',
+      idHint: '小寫 + 連字號；三語文案靠它對齊，寫入後不可改名',
+      labelLicense: '授權（可多個）',
+      licensePlaceholder: '輸入或選既有的，按 Enter 新增',
+      licenseToggle: '從既有授權中選擇',
+      licenseMenu: '既有授權',
+      licenseHint: '下拉中選擇或直接輸入後按 Enter，可加多個；寫入時以 <code class="mono">A / B</code> 保存，留空顯示「未知」',
+      licenseCount: '{n} 條',
+      licenseEmptyMatch: '沒有符合的既有授權，按 Enter 即可新增這段文字',
+      licenseEmpty: '還沒有任何授權記錄，直接輸入即可',
+      labelHomepage: '官網',
+      homepageHint: '可留空；必須以 http(s):// 開頭',
+      labelRepo: '程式碼倉庫',
+      repoPlaceholder: 'owner/repo 或 https://…',
+      repoHint: 'GitHub 寫 owner/repo 可顯示 Star；其他平台寫完整 http(s) 連結，只做跳轉',
+      labelStatus: '狀態',
+      statusActive: '正常維護',
+      statusArchived: '已歸檔',
+      statusBeta: '實驗性',
+      labelIcon: '圖示',
+      iconPlaceholder: '留空，或 assets/icons/ 裡的檔名 / 圖片 URL',
+      iconHint: '放 <code class="mono">assets/icons/</code> 的圖檔名，或遠端圖片 URL',
+      labelTags: '標籤',
+      tagsHint: '算繪方式、程式範式、目標平台各選若干；算繪方式至少一個。',
+      labelDesc: '介紹（可選）',
+      descZhCNPlaceholder: '用一兩句話說清它是什麼、如何算繪、適合什麼情境。',
+      descZhTWPlaceholder: '以台灣技術用語書寫，不是單純字符轉換。',
+      descEnPlaceholder: 'One or two sentences: what it is, how it renders, where it fits.',
+      descHint: '可以只寫一種：提交時會自動複製到另外兩種語言；三份都留空也可以，卡片上就不顯示介紹段落。',
+      submit: '寫入並校驗',
+      reset: '清空',
+      filesHint: '倉庫 meta：{repo}',
+      filesHintNone: '未設定',
+      previewTitle: '卡片預覽',
+      checksTitle: '去重與檢查',
+      filesTitle: '將寫入的檔案',
+      outTitle: '結果',
+      idle: '尚未提交。',
+      okAll: '沒有問題，可以提交',
+      select: '請選擇',
+      previewNoName: '（未填名稱）',
+      previewNoLang: '未選語言',
+      previewNoHome: '無官網',
+      previewNoRepo: '無倉庫',
+      previewNoIcon: '無圖示',
+      previewIcon: '圖示 {name}',
+      fileAppend: '追加條目並重新排序（{lang}）',
+      fileBuild: '由建置腳本重新產生',
+      fileI18n: '寫入這條框架的介紹',
+      licUnknown: '未知',
+      licPermissive: '寬鬆授權',
+      licCopyleft: 'Copyleft',
+      licCommercial: '商業 / 閉源',
+      removeAria: '移除 {name}',
+      writeToLangTitle: '把此框架寫入這個語言的檔案',
+      errNoState: '資料尚未載入',
+      errNoLang: '至少選一個語言分區',
+      errName: '名稱不能為空',
+      errId: 'id 不能為空',
+      errIdFormat: 'id 只能用小寫字母、數字、連字號',
+      errIdTaken: 'id「{id}」已被 {name}（{lang}）佔用',
+      errNameDup: '名稱「{name}」與 {other}（{lang}）重複',
+      errRepoFormat: '倉庫要寫成 owner/repo，或完整的 http(s) URL',
+      errRepoTaken: '倉庫 {repo} 已被 {name} 使用',
+      errHomepage: '官網必須以 http(s):// 開頭',
+      noteHomeIsRepo: '官網就是 GitHub 倉庫頁，提交時會留空',
+      noteHomeSame: '官網與既有條目相同',
+      errNoTag: '至少選一個標籤',
+      errNoRender: '算繪方式至少要選一個',
+      noteNoPlatform: '沒有選目標平台',
+      noteNoDesc: '三份介紹都空 → 卡片上不顯示介紹',
+      noteDescCopy: '介紹只寫了 {list}，寫入時會自動複製給其餘語言',
+      noteMultiLang: '多語言：同一條目分別寫進 {list} 的語言檔',
+      noteNoLicense: '授權留空 → 卡片顯示「未知」',
+      noteMultiLicense: '多個授權以「 / 」連接，會寫成「{text}」',
+      writing: '正在寫入並校驗…',
+      writeFail: '請求失敗：{msg}',
+      loadFail: '讀取資料失敗：{msg}',
+      loadFailHint: '請確認用 python scripts/editor.py 啟動，而不是直接開啟本檔案。',
+    },
+    en: {
+      docTitle: 'Add an entry · Awesome GUI Frameworks',
+      h1: 'Add a framework',
+      tagline: 'Local editor · writes sources and copy in one go',
+      reading: 'Loading data…',
+      localeLabel: 'Interface language',
+      themeToggle: 'Toggle light/dark theme',
+      themeToLight: 'Switch to light theme',
+      themeToDark: 'Switch to dark theme',
+      statLanguages: 'languages',
+      statFrameworks: 'entries',
+      statTags: 'tags',
+      statCount: '{n} entries',
+      labelLanguages: 'Language (multiple allowed)',
+      pickLanguage: 'Pick one or more language sections',
+      langHint: 'Every checked language gets the same entry: one real copy inside each <code class="mono">data/languages/&lt;lang&gt;.json</code>.',
+      labelName: 'Name',
+      nameHint: 'First letter is capitalised automatically; brand spellings (wxWidgets, .NET MAUI) stay untouched',
+      labelId: 'Stable id',
+      idHint: 'Lowercase and hyphens; the three descriptions are keyed by it, so it cannot change later',
+      labelLicense: 'Licence (multiple allowed)',
+      licensePlaceholder: 'Type or pick an existing licence, Enter to add',
+      licenseToggle: 'Pick from existing licences',
+      licenseMenu: 'Existing licences',
+      licenseHint: 'Pick from the list or type and press Enter; multiple values are saved as <code class="mono">A / B</code>, empty shows "unknown"',
+      licenseCount: '{n}',
+      licenseEmptyMatch: 'No matching licence — press Enter to add this text',
+      licenseEmpty: 'No licences recorded yet, just type one',
+      labelHomepage: 'Homepage',
+      homepageHint: 'Optional; must start with http(s)://',
+      labelRepo: 'Code repository',
+      repoPlaceholder: 'owner/repo or https://…',
+      repoHint: 'owner/repo on GitHub shows stars; other hosts need a full http(s) URL and only link out',
+      labelStatus: 'Status',
+      statusActive: 'Maintained',
+      statusArchived: 'Archived',
+      statusBeta: 'Experimental',
+      labelIcon: 'Icon',
+      iconPlaceholder: 'Empty, or a filename in assets/icons/ / image URL',
+      iconHint: 'An image inside <code class="mono">assets/icons/</code>, or a remote image URL',
+      labelTags: 'Tags',
+      tagsHint: 'Pick a few rendering, paradigm and platform tags; at least one rendering tag.',
+      labelDesc: 'Description (optional)',
+      descZhCNPlaceholder: 'One or two sentences: what it is, how it renders, where it fits.',
+      descZhTWPlaceholder: 'Written in Taiwanese technical wording, not a character conversion.',
+      descEnPlaceholder: 'One or two sentences: what it is, how it renders, where it fits.',
+      descHint: 'Fill in one and it is copied to the other two on submit; leaving all three empty just hides the paragraph on the card.',
+      submit: 'Write & validate',
+      reset: 'Clear',
+      filesHint: 'Repo meta: {repo}',
+      filesHintNone: 'not set',
+      previewTitle: 'Card preview',
+      checksTitle: 'Duplicates & checks',
+      filesTitle: 'Files to write',
+      outTitle: 'Result',
+      idle: 'Nothing submitted yet.',
+      okAll: 'All good, ready to submit',
+      select: 'Select',
+      previewNoName: '(no name yet)',
+      previewNoLang: 'no language',
+      previewNoHome: 'no homepage',
+      previewNoRepo: 'no repo',
+      previewNoIcon: 'no icon',
+      previewIcon: 'icon {name}',
+      fileAppend: 'append and re-sort ({lang})',
+      fileBuild: 'regenerated by the build script',
+      fileI18n: 'description for this framework',
+      licUnknown: 'unknown',
+      licPermissive: 'permissive',
+      licCopyleft: 'Copyleft',
+      licCommercial: 'commercial / closed',
+      removeAria: 'Remove {name}',
+      writeToLangTitle: "Write this framework into this language's file",
+      errNoState: 'Data is not loaded yet',
+      errNoLang: 'Pick at least one language section',
+      errName: 'Name is required',
+      errId: 'id is required',
+      errIdFormat: 'id allows lowercase letters, digits and hyphens only',
+      errIdTaken: 'id "{id}" is already used by {name} ({lang})',
+      errNameDup: 'Name "{name}" duplicates {other} ({lang})',
+      errRepoFormat: 'Repo must be owner/repo or a full http(s) URL',
+      errRepoTaken: 'Repo {repo} is already used by {name}',
+      errHomepage: 'Homepage must start with http(s)://',
+      noteHomeIsRepo: 'Homepage is the GitHub repo page, it will be left blank',
+      noteHomeSame: 'Homepage matches an existing entry',
+      errNoTag: 'Pick at least one tag',
+      errNoRender: 'Pick at least one rendering tag',
+      noteNoPlatform: 'No target platform selected',
+      noteNoDesc: 'All three descriptions empty → no paragraph on the card',
+      noteDescCopy: 'Only {list} filled in, copied to the other locales on write',
+      noteMultiLang: 'Multi-language: the same entry goes into the files for {list}',
+      noteNoLicense: 'Licence empty → the card shows "unknown"',
+      noteMultiLicense: 'Multiple licences are joined with " / " as "{text}"',
+      writing: 'Writing and validating…',
+      writeFail: 'Request failed: {msg}',
+      loadFail: 'Could not load data: {msg}',
+      loadFailHint: 'Start it with python scripts/editor.py instead of opening this file directly.',
+    },
+  };
+
+  const LOCALES = ['zh-CN', 'zh-TW', 'en'];
+  const LOCALE_KEY = 'agf-editor-locale';
+  const THEME_KEY = 'agf-editor-theme';
+  const LICENSE_SEP = /\s+\/\s+/;
+  let locale = 'zh-CN';
+  let state = null;
+  let idTouched = false;
+
+  function t(key, vars) {
+    const table = I18N[locale] || I18N['zh-CN'];
+    let text = table[key] !== undefined ? table[key] : (I18N['zh-CN'][key] !== undefined ? I18N['zh-CN'][key] : key);
+    if (vars) {
+      for (const [name, value] of Object.entries(vars)) text = text.split('{' + name + '}').join(String(value));
+    }
+    return text;
+  }
+
+  const asciiSlug = (text) => String(text).toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const norm = (text) => String(text).toLowerCase().replace(/[^0-9a-z]+/g, '');
+  /* 与 scripts/editor.py 的 capitalize_first 保持一致：前 3 个字符里已有大写就视为品牌写法 */
+  function capitalizeFirst(name) {
+    if ([...name.slice(0, 3)].some((ch) => ch !== ch.toLowerCase())) return name;
+    const index = [...name].findIndex((ch) => /[a-z]/i.test(ch));
+    if (index < 0) return name;
+    return name.slice(0, index) + name[index].toUpperCase() + name.slice(index + 1);
+  }
+
+  /* 与站点一致的自绘下拉：触发器 + listbox，支持方向键 / Home / End / 回车 / Esc */
+  function createDropdown(cfg) {
+    const trigger = $(cfg.trigger);
+    const menu = $(cfg.menu);
+    const labelEl = $(cfg.value);
+    const api = { value: cfg.initial || '' };
+    let items = [];
+
+    const sync = () => {
+      const current = items.find((item) => item.value === api.value);
+      labelEl.textContent = current ? (current.short || current.label) : t(cfg.placeholderKey || 'select');
+      for (const li of menu.children) li.setAttribute('aria-selected', String(li.dataset.value === api.value));
+    };
+
+    const renderMenu = () => {
+      menu.textContent = '';
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.tabIndex = -1;
+        li.dataset.value = item.value;
+        li.setAttribute('aria-selected', String(item.value === api.value));
+        const text = document.createElement('span');
+        text.textContent = item.label;
+        li.appendChild(text);
+        if (item.hint) {
+          const hint = document.createElement('span');
+          hint.className = 'dd-count';
+          hint.textContent = item.hint;
+          li.appendChild(hint);
+        }
+        menu.appendChild(li);
+      }
+    };
+
+    const focusItem = (li) => {
+      for (const item of menu.children) item.classList.remove('is-active');
+      if (li) {
+        li.classList.add('is-active');
+        li.focus({ preventScroll: true });
+      }
+    };
+
+    const open = () => {
+      if (!items.length) return;
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      focusItem(menu.querySelector('[aria-selected="true"]') || menu.firstElementChild);
+    };
+
+    const close = (refocus) => {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (refocus) trigger.focus({ preventScroll: true });
+    };
+
+    const select = (value) => {
+      const changed = value !== api.value;
+      api.value = value;
+      sync();
+      close(true);
+      if (changed && cfg.onChange) cfg.onChange(value);
+    };
+
+    trigger.addEventListener('click', () => (menu.hidden ? open() : close(true)));
+    trigger.addEventListener('keydown', (event) => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        if (menu.hidden) open();
+      }
+    });
+    menu.addEventListener('click', (event) => {
+      const li = event.target.closest('li[role="option"]');
+      if (li) select(li.dataset.value);
+    });
+    menu.addEventListener('keydown', (event) => {
+      const list = [...menu.children];
+      const index = list.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        focusItem(list[Math.min(index + 1, list.length - 1)]);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        focusItem(list[Math.max(index - 1, 0)]);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        focusItem(list[0]);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        focusItem(list[list.length - 1]);
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (document.activeElement) select(document.activeElement.dataset.value);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        close(true);
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (!event.target.isConnected) return;
+      if (!menu.hidden && !menu.contains(event.target) && !trigger.contains(event.target)) close(false);
+    });
+
+    api.setItems = (next, preferred) => {
+      items = next;
+      if (preferred && items.some((item) => item.value === preferred)) api.value = preferred;
+      if (!items.some((item) => item.value === api.value)) api.value = items[0] ? items[0].value : '';
+      renderMenu();
+      sync();
+      return api;
+    };
+    api.setValue = (value) => {
+      api.value = value;
+      sync();
+    };
+    api.sync = sync;
+    return api;
+  }
+
+  /* 语言：可多选。触发器显示已选名称，菜单里打勾、点选不关闭；下面胶囊可点 × 取消。
+     勾中的每一门语言都会写入一份完整条目，不存在主分区 / 镜像。 */
+  function createMultiSelect(cfg) {
+    const trigger = $(cfg.trigger);
+    const menu = $(cfg.menu);
+    const labelEl = $(cfg.value);
+    const picked = $(cfg.picked);
+    const api = {};
+    let items = [];
+    let values = [];
+
+    const nameOf = (value) => {
+      const item = items.find((entry) => entry.value === value);
+      return item ? item.label : value;
+    };
+    const has = (value) => values.includes(value);
+
+    const sync = () => {
+      labelEl.textContent = values.length
+        ? values.map(nameOf).join(' · ')
+        : t(cfg.placeholderKey || 'select');
+      for (const li of menu.children) {
+        const on = has(li.dataset.value);
+        li.setAttribute('aria-selected', String(on));
+        li.classList.toggle('multi-on', on);
+      }
+    };
+
+    const renderPicked = () => {
+      picked.textContent = '';
+      picked.hidden = !values.length;
+      values.forEach((value) => {
+        const chip = document.createElement('span');
+        chip.className = 'picked-item';
+        const text = document.createElement('span');
+        text.textContent = nameOf(value);
+        text.title = t('writeToLangTitle');
+        const kill = document.createElement('button');
+        kill.type = 'button';
+        kill.textContent = '\u00d7';
+        kill.setAttribute('aria-label', t('removeAria', { name: nameOf(value) }));
+        kill.addEventListener('click', () => toggle(value));
+        chip.append(text, kill);
+        picked.appendChild(chip);
+      });
+    };
+
+    const renderMenu = () => {
+      menu.textContent = '';
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.tabIndex = -1;
+        li.dataset.value = item.value;
+        const check = document.createElement('i');
+        check.className = 'dd-check';
+        check.textContent = '\u2713';
+        check.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        text.className = 'dd-label';
+        text.textContent = item.label;
+        li.append(check, text);
+        if (item.hint) {
+          const hint = document.createElement('span');
+          hint.className = 'dd-count';
+          hint.textContent = item.hint;
+          li.appendChild(hint);
+        }
+        menu.appendChild(li);
+      }
+      sync();
+    };
+
+    const focusItem = (li) => {
+      for (const item of menu.children) item.classList.remove('is-active');
+      if (li) {
+        li.classList.add('is-active');
+        li.focus({ preventScroll: true });
+      }
+    };
+
+    const open = () => {
+      if (!items.length) return;
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      focusItem(menu.querySelector('.is-active') ||
+                menu.querySelector('[aria-selected="true"]') || menu.firstElementChild);
+    };
+
+    const close = (refocus) => {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (refocus) trigger.focus({ preventScroll: true });
+    };
+
+    function toggle(value) {
+      values = has(value) ? values.filter((item) => item !== value) : [...values, value];
+      renderPicked();
+      sync();
+      refresh();
+    }
+
+    trigger.addEventListener('click', () => (menu.hidden ? open() : close(true)));
+    trigger.addEventListener('keydown', (event) => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        if (menu.hidden) open();
+      }
+    });
+    menu.addEventListener('click', (event) => {
+      const li = event.target.closest('li[role="option"]');
+      if (li) toggle(li.dataset.value);
+    });
+    menu.addEventListener('keydown', (event) => {
+      const list = [...menu.children];
+      const index = list.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        focusItem(list[Math.min(index + 1, list.length - 1)]);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        focusItem(list[Math.max(index - 1, 0)]);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        focusItem(list[0]);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        focusItem(list[list.length - 1]);
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (document.activeElement) toggle(document.activeElement.dataset.value);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        close(true);
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (!event.target.isConnected) return;
+      if (!menu.hidden && !menu.contains(event.target) && !trigger.contains(event.target)) close(false);
+    });
+
+    api.setItems = (next) => {
+      items = next;
+      values = values.filter((value) => items.some((item) => item.value === value));
+      renderMenu();
+      renderPicked();
+      return api;
+    };
+    api.setValues = (next) => {
+      values = [...next].filter((value) => items.some((item) => item.value === value));
+      renderMenu();
+      renderPicked();
+      return api;
+    };
+    api.values = () => [...values];
+    api.value = () => values[0] || '';
+    api.setValue = (value) => api.setValues(value ? [value] : []);
+    api.close = () => close(false);
+    api.sync = sync;
+    return api;
+  }
+
+  /* 许可：可多选。输入框只负责搜索 / 添加，已选的排在下面，点 × 删除。
+     多个许可写入时用 " / " 连接（MIT / Apache-2.0）；加号当普通文字，不拆。 */
+  function createLicenseCombo(cfg) {
+    const wrap = $(cfg.wrap);
+    const input = $(cfg.input);
+    const toggle = $(cfg.toggle);
+    const menu = $(cfg.menu);
+    const picked = $(cfg.picked);
+    let items = [];
+    let values = [];
+    let active = -1;
+
+    const has = (value) => values.some((item) => item.toLowerCase() === value.toLowerCase());
+    const split = (text) => [String(text).trim()].filter(Boolean);
+    const options = () => [...menu.querySelectorAll('li[data-value]')];
+
+    const filtered = () => {
+      const query = input.value.trim().toLowerCase();
+      if (!query) return items;
+      return items.filter((item) => item.value.toLowerCase().includes(query));
+    };
+
+    const setActive = (index) => {
+      const nodes = options();
+      active = index;
+      for (const [i, node] of nodes.entries()) node.classList.toggle('is-active', i === index);
+      if (nodes[index]) nodes[index].focus({ preventScroll: true });
+    };
+
+    const renderPicked = () => {
+      picked.textContent = '';
+      picked.hidden = !values.length;
+      for (const value of values) {
+        const chip = document.createElement('span');
+        chip.className = 'picked-item';
+        const text = document.createElement('span');
+        text.textContent = value;
+        text.title = value;
+        const kill = document.createElement('button');
+        kill.type = 'button';
+        kill.textContent = '\u00d7';
+        kill.setAttribute('aria-label', t('removeAria', { name: value }));
+        kill.addEventListener('click', () => remove(value));
+        chip.append(text, kill);
+        picked.appendChild(chip);
+      }
+    };
+
+    const renderMenu = (useFilter) => {
+      const list = useFilter ? filtered() : items;
+      menu.textContent = '';
+      for (const item of list) {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.tabIndex = -1;
+        li.dataset.value = item.value;
+        li.setAttribute('aria-selected', String(has(item.value)));
+        const text = document.createElement('span');
+        text.textContent = item.value;
+        li.appendChild(text);
+        if (item.count) {
+          const hint = document.createElement('span');
+          hint.className = 'dd-count';
+          hint.textContent = t('licenseCount', { n: item.count });
+          li.appendChild(hint);
+        }
+        menu.appendChild(li);
+      }
+      if (!list.length) {
+        const empty = document.createElement('li');
+        empty.className = 'dd-empty';
+        empty.textContent = input.value.trim() ? t('licenseEmptyMatch') : t('licenseEmpty');
+        menu.appendChild(empty);
+      }
+      if (active >= list.length) active = list.length - 1;
+    };
+
+    const open = () => {
+      renderMenu(false);
+      menu.hidden = false;
+      wrap.classList.add('is-open');
+      input.setAttribute('aria-expanded', 'true');
+    };
+
+    const close = () => {
+      menu.hidden = true;
+      wrap.classList.remove('is-open');
+      input.setAttribute('aria-expanded', 'false');
+      active = -1;
+    };
+
+    function add(text) {
+      let changed = false;
+      for (const part of split(text)) {
+        if (!has(part)) { values.push(part); changed = true; }
+      }
+      if (!changed) return;
+      input.value = '';
+      renderMenu(false);
+      renderPicked();
+      refresh();
+    }
+
+    function remove(value) {
+      values = values.filter((item) => item !== value);
+      renderMenu(false);
+      renderPicked();
+      refresh();
+    }
+
+    const toggleValue = (value) => (has(value) ? remove(value) : add(value));
+
+    toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
+    input.addEventListener('click', () => { if (menu.hidden) open(); });
+    input.addEventListener('input', () => { if (!menu.hidden) renderMenu(true); });
+    input.addEventListener('keydown', (event) => {
+      const nodes = options();
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (menu.hidden) { open(); setActive(0); return; }
+        const index = nodes.indexOf(document.activeElement);
+        const next = event.key === 'ArrowDown'
+          ? Math.min(index < 0 ? 0 : index + 1, nodes.length - 1)
+          : Math.max(index - 1, 0);
+        setActive(next);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        const node = active >= 0 ? nodes[active] : null;
+        if (!menu.hidden && node) toggleValue(node.dataset.value);
+        else if (input.value.trim()) add(input.value);
+      } else if (event.key === 'Backspace' && !input.value && values.length) {
+        remove(values[values.length - 1]);
+      } else if (event.key === 'Escape' && !menu.hidden) {
+        event.preventDefault();
+        close();
+      }
+    });
+    menu.addEventListener('click', (event) => {
+      const li = event.target.closest('li[data-value]');
+      if (li) {
+        toggleValue(li.dataset.value);
+        input.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('click', (event) => {
+      // 点菜单项后菜单会重绘，原来的 li 已脱离文档，这里不能再当成「点了外面」
+      if (!event.target.isConnected) return;
+      if (!menu.hidden && !wrap.contains(event.target) && !picked.contains(event.target)) close();
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); close(); input.focus(); }
+    });
+
+    return {
+      setItems(next) { items = next; renderMenu(false); renderPicked(); },
+      setValues(next) { values = [...next]; renderMenu(false); renderPicked(); },
+      values() { return [...values]; },
+      text() { return values.join(' / '); },
+      relocalize() { renderMenu(false); renderPicked(); },
+      close,
+    };
+  }
+
+  /* 状态：空 / archived / beta，标签随界面语言变化 */
+  const statusItems = () => [
+    { value: '', label: t('statusActive') },
+    { value: 'archived', label: t('statusArchived') },
+    { value: 'beta', label: t('statusBeta') },
+  ];
+
+  const localeItems = [
+    { value: 'zh-CN', label: '简体中文', short: '简' },
+    { value: 'zh-TW', label: '繁體中文', short: '繁' },
+    { value: 'en', label: 'English', short: 'EN' },
+  ];
+
+  const localeDrop = createDropdown({
+    trigger: '#locale-trigger', menu: '#locale-menu', value: '#locale-value',
+    onChange: (value) => applyLocale(value),
+  }).setItems(localeItems, locale);
+
+  const langDrop = createMultiSelect({
+    trigger: '#lang-trigger', menu: '#lang-menu', value: '#lang-value',
+    picked: '#lang-picked', placeholderKey: 'pickLanguage',
+  });
+  const statusDrop = createDropdown({
+    trigger: '#status-trigger', menu: '#status-menu', value: '#status-value',
+    onChange: () => refresh(),
+  }).setItems(statusItems(), '');
+  const licenseCombo = createLicenseCombo({
+    wrap: '#license-combo', input: '#license', toggle: '#license-toggle',
+    menu: '#license-menu', picked: '#license-picked',
+  });
+
+  /* ---------- 主题：与站点一致，默认跟随系统，手动切换后记住 ---------- */
+  function syncThemeButton() {
+    const button = $('#theme-toggle');
+    const light = document.documentElement.dataset.theme === 'light';
+    button.textContent = light ? '☾' : '☀';
+    button.title = t(light ? 'themeToLight' : 'themeToDark');
+    button.setAttribute('aria-label', button.title);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    syncThemeButton();
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    applyTheme(saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    $('#theme-toggle').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+  }
+
+  /* ---------- 界面语言 ---------- */
+  function guessLocale() {
+    const saved = localStorage.getItem(LOCALE_KEY);
+    if (saved && I18N[saved]) return saved;
+    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'zh-CN';
+    if (/^zh\b/i.test(nav)) return /(tw|hk|mo|hant)/i.test(nav) ? 'zh-TW' : 'zh-CN';
+    if (/^en\b/i.test(nav)) return 'en';
+    return 'zh-CN';
+  }
+
+  function applyLocale(next, options) {
+    const opts = options || {};
+    locale = I18N[next] ? next : 'zh-CN';
+    if (opts.remember !== false) localStorage.setItem(LOCALE_KEY, locale);
+    document.documentElement.lang = locale;
+    document.title = t('docTitle');
+
+    for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+    for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml);
+    for (const el of document.querySelectorAll('[data-i18n-ph]')) el.placeholder = t(el.dataset.i18nPh);
+    for (const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', t(el.dataset.i18nAria));
+    for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
+
+    syncThemeButton();
+    localeDrop.setValue(locale);
+    statusDrop.setItems(statusItems(), statusDrop.value);
+    langDrop.sync();
+    licenseCombo.relocalize();
+    if ($('#out').textContent.trim() === '' || state === null) $('#out').textContent = t('idle');
+
+    // 标签与分组的名称来自 data/i18n/<locale>.json，需要重新取一遍快照
+    if (state) loadState();
+    else refresh();
+  }
+
+  function licenseCategory(text) {
+    const s = String(text || '').toUpperCase();
+    if (!s.trim()) return ['unknown', t('licUnknown')];
+    if (/GPL|MPL|EPL|CDDL/.test(s)) return ['copyleft', t('licCopyleft')];
+    if (/COMMERCIAL|PROPRIETARY/.test(s)) return ['commercial', t('licCommercial')];
+    return ['permissive', t('licPermissive')];
+  }
+
+  function renderState() {
+    const keep = new Set(selectedTags());
+    for (const old of [...$('#stats').querySelectorAll('.stat')]) old.remove();
+    const anchor = $('#stats .locale-pick');
+    const chip = (label) => {
+      const span = document.createElement('span');
+      span.className = 'stat';
+      span.innerHTML = label;
+      $('#stats').insertBefore(span, anchor);
+    };
+    chip(`${t('statLanguages')} <b>${state.languages.length}</b>`);
+    chip(`${t('statFrameworks')} <b>${state.frameworks.length}</b>`);
+    chip(`${t('statTags')} <b>${state.tags.length}</b>`);
+
+    langDrop.setItems(
+      state.languages.map((l) => ({ value: l.id, label: l.name, hint: t('statCount', { n: l.count }) })),
+    );
+    if (!langDrop.values().length && state.languages[0]) langDrop.setValues([state.languages[0].id]);
+
+    const groups = $('#tag-groups');
+    groups.textContent = '';
+    for (const group of state.groups) {
+      const wrap = document.createElement('div');
+      wrap.className = 'tag-group';
+      const head = document.createElement('h3');
+      head.textContent = group.name;
+      if (group.hint) {
+        const hint = document.createElement('span');
+        hint.textContent = group.hint;
+        head.appendChild(hint);
+      }
+      wrap.appendChild(head);
+      const chips = document.createElement('div');
+      chips.className = 'chips';
+      for (const tag of state.tags.filter((item) => item.group === group.id)) {
+        const label = document.createElement('label');
+        label.className = 'chip';
+        label.style.setProperty('--tag', tag.color || 'var(--text-muted)');
+        label.title = tag.description || tag.id;
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.value = tag.id;
+        box.dataset.group = group.id;
+        box.checked = keep.has(tag.id);
+        const text = document.createElement('span');
+        text.textContent = tag.label;
+        label.append(box, text);
+        chips.appendChild(label);
+      }
+      wrap.appendChild(chips);
+      groups.appendChild(wrap);
+    }
+
+    licenseCombo.setItems((state.licenses || []).map((item) => ({ value: item.value, count: item.count })));
+    $('#files-hint').textContent = t('filesHint', { repo: state.repo || t('filesHintNone') });
+  }
+
+  function selectedTags() {
+    return [...document.querySelectorAll('#tag-groups input:checked')].map((box) => box.value);
+  }
+
+  function readDescriptions() {
+    const raw = {};
+    for (const loc of LOCALES) raw[loc] = $('#desc-' + loc).value.trim();
+    return raw;
+  }
+
+  function payload() {
+    return {
+      locale,
+      languages: langDrop.values(),
+      language: langDrop.value(),
+      name: $('#name').value.trim(),
+      id: $('#id').value.trim().toLowerCase(),
+      homepage: $('#homepage').value.trim(),
+      repo: $('#repo').value.trim(),
+      tags: selectedTags(),
+      license: licenseCombo.text(),
+      licenses: licenseCombo.values(),
+      status: statusDrop.value,
+      icon: $('#icon').value.trim(),
+      descriptions: readDescriptions(),
+    };
+  }
+
+  /* 客户端先做一遍，服务端仍是最终判定 */
+  function localCheck(p) {
+    const errors = [];
+    const notes = [];
+    if (!state) return { errors: [t('errNoState')], notes };
+
+    if (!p.languages.length) errors.push(t('errNoLang'));
+    if (!p.name) errors.push(t('errName'));
+    if (!p.id) errors.push(t('errId'));
+    else if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(p.id)) errors.push(t('errIdFormat'));
+
+    const hitId = state.frameworks.find((fw) => fw.id === p.id);
+    if (hitId) errors.push(t('errIdTaken', { id: p.id, name: hitId.name, lang: hitId.languageName }));
+
+    const nName = norm(p.name);
+    const hitName = state.frameworks.find((fw) => norm(fw.name) === nName && nName);
+    if (hitName) errors.push(t('errNameDup', { name: p.name, other: hitName.name, lang: hitName.languageName }));
+
+    if (p.repo) {
+      if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(p.repo) && !/^https?:\/\//i.test(p.repo)) errors.push(t('errRepoFormat'));
+      const hitRepo = state.frameworks.find((fw) => (fw.repo || '').toLowerCase() === p.repo.toLowerCase());
+      if (hitRepo) errors.push(t('errRepoTaken', { repo: p.repo, name: hitRepo.name }));
+    }
+    if (p.homepage && !/^https?:\/\//i.test(p.homepage)) errors.push(t('errHomepage'));
+    if (p.homepage && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(p.repo)) {
+      const page = p.homepage.replace(/\/+$/, '').toLowerCase();
+      const repoPage = `https://github.com/${p.repo}`.toLowerCase();
+      if ([repoPage, repoPage.replace('https://', 'http://'), repoPage.replace('https://', 'https://www.')].includes(page)) {
+        notes.push(t('noteHomeIsRepo'));
+        p.homepage = '';
+      }
+    }
+    if (p.homepage && state.frameworks.some((fw) => fw.homepage.replace(/\/+$/, '').toLowerCase() === p.homepage.replace(/\/+$/, '').toLowerCase())) {
+      notes.push(t('noteHomeSame'));
+    }
+
+    const chosen = state.tags.filter((tag) => p.tags.includes(tag.id));
+    if (!chosen.length) errors.push(t('errNoTag'));
+    if (chosen.length && !chosen.some((tag) => tag.group === 'render')) errors.push(t('errNoRender'));
+    if (chosen.length && !chosen.some((tag) => tag.group === 'platform')) notes.push(t('noteNoPlatform'));
+
+    const typed = LOCALES.filter((loc) => p.descriptions[loc]);
+    if (!typed.length) notes.push(t('noteNoDesc'));
+    else if (typed.length < LOCALES.length) notes.push(t('noteDescCopy', { list: typed.join(' / ') }));
+    if (p.languages.length > 1) {
+      const names = p.languages.map((id) => (state.languages.find((l) => l.id === id) || {}).name || id);
+      notes.push(t('noteMultiLang', { list: names.join(' / ') }));
+    }
+    if (!p.license) notes.push(t('noteNoLicense'));
+    else if (p.license.split(LICENSE_SEP).length > 1) notes.push(t('noteMultiLicense', { text: p.license }));
+    return { errors, notes };
+  }
+
+  function renderChecks(result) {
+    const box = $('#checks');
+    box.textContent = '';
+    const add = (kind, text) => {
+      const row = document.createElement('div');
+      row.className = 'check ' + kind;
+      const mark = document.createElement('i');
+      mark.textContent = kind === 'err' ? '✕' : kind === 'note' ? '!' : '✓';
+      const span = document.createElement('span');
+      span.textContent = text;
+      row.append(mark, span);
+      box.appendChild(row);
+    };
+    for (const error of result.errors) add('err', error);
+    for (const note of result.notes) add('note', note);
+    if (!result.errors.length && !result.notes.length) add('ok', t('okAll'));
+  }
+
+  function renderPreview(p) {
+    const box = $('#preview');
+    box.textContent = '';
+    const nameRow = document.createElement('div');
+    nameRow.className = 'name';
+    const title = document.createElement('b');
+    title.textContent = p.name ? capitalizeFirst(p.name) : t('previewNoName');
+    nameRow.appendChild(title);
+
+    const [cls, label] = licenseCategory(p.license);
+    const lic = document.createElement('span');
+    lic.className = 'badge lic-' + cls;
+    lic.textContent = p.license || label;
+    nameRow.appendChild(lic);
+
+    if (p.status) {
+      const item = statusItems().find((entry) => entry.value === p.status);
+      const st = document.createElement('span');
+      st.className = 'badge status';
+      st.textContent = item ? item.label : p.status;
+      nameRow.appendChild(st);
+    }
+    box.appendChild(nameRow);
+
+    const descText = p.descriptions['zh-CN'] || p.descriptions['zh-TW'] || p.descriptions['en'] || '';
+    if (descText) {
+      const desc = document.createElement('p');
+      desc.className = 'desc';
+      desc.textContent = descText;
+      box.appendChild(desc);
+    }
+
+    const tags = document.createElement('div');
+    tags.className = 'tags';
+    for (const tag of state.tags.filter((item) => p.tags.includes(item.id))) {
+      const span = document.createElement('span');
+      span.textContent = tag.label;
+      tags.appendChild(span);
+    }
+    if (tags.children.length) box.appendChild(tags);
+
+    const links = document.createElement('div');
+    links.className = 'links';
+    const langNames = p.languages
+      .map((id) => (state.languages.find((l) => l.id === id) || {}).name || id)
+      .join(' / ') || t('previewNoLang');
+    links.textContent = [
+      langNames,
+      p.homepage || t('previewNoHome'),
+      p.repo || t('previewNoRepo'),
+      p.icon ? t('previewIcon', { name: p.icon }) : t('previewNoIcon'),
+    ].join(' · ');
+    box.appendChild(links);
+  }
+
+  function renderFiles(p) {
+    const box = $('#filelist');
+    box.textContent = '';
+    const langFiles = p.languages.map((id) => {
+      const name = (state.languages.find((l) => l.id === id) || {}).name || id;
+      return [`data/languages/${id || '…'}.json`, t('fileAppend', { lang: name })];
+    });
+    const files = [
+      ...langFiles,
+      ...LOCALES.map((loc) => [`data/i18n/${loc}.json`, t('fileI18n')]),
+      ['data/frameworks.json', t('fileBuild')],
+    ];
+    for (const [file, what] of files) {
+      const row = document.createElement('div');
+      const code = document.createElement('code');
+      code.textContent = file;
+      const n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = ' — ' + what;
+      row.append(code, n);
+      box.appendChild(row);
+    }
+  }
+
+  function refresh() {
+    if (!state) return;
+    const p = payload();
+    const result = localCheck(p);
+    renderPreview(p);
+    renderChecks(result);
+    renderFiles(p);
+    $('#submit').disabled = result.errors.length > 0;
+  }
+
+  async function loadState() {
+    const res = await fetch('/api/state?locale=' + encodeURIComponent(locale));
+    const doc = await res.json();
+    if (!doc.ok) throw new Error(doc.error || t('loadFail', { msg: '' }));
+    state = doc.state;
+    renderState();
+    refresh();
+  }
+
+  /* ---------- 交互 ---------- */
+  $('#name').addEventListener('input', () => {
+    if (!idTouched) $('#id').value = asciiSlug($('#name').value);
+    refresh();
+  });
+  /* 离开名称输入框时自动首字母大写，让预览与实际写入一致 */
+  $('#name').addEventListener('blur', () => {
+    const fixed = capitalizeFirst($('#name').value.trim());
+    if (fixed && fixed !== $('#name').value) {
+      $('#name').value = fixed;
+      if (!idTouched) $('#id').value = asciiSlug(fixed);
+      refresh();
+    }
+  });
+  $('#id').addEventListener('input', () => {
+    idTouched = $('#id').value.trim() !== '';
+    refresh();
+  });
+  $('#tag-groups').addEventListener('change', refresh);
+  for (const el of document.querySelectorAll('#form input, #form textarea')) {
+    el.addEventListener('input', refresh);
+    el.addEventListener('change', refresh);
+  }
+
+  $('#reset').addEventListener('click', () => {
+    $('#form').reset();
+    idTouched = false;
+    if (state) langDrop.setValues(state.languages[0] ? [state.languages[0].id] : []);
+    statusDrop.setValue('');
+    licenseCombo.setValues([]);
+    licenseCombo.close();
+    $('#out').className = 'out';
+    $('#out').textContent = t('idle');
+    refresh();
+  });
+
+  $('#form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!state) return;
+    const button = $('#submit');
+    const out = $('#out');
+    button.disabled = true;
+    out.className = 'out';
+    out.textContent = t('writing');
+    try {
+      const res = await fetch('/api/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload()),
+      });
+      const doc = await res.json();
+      if (!doc.ok) {
+        out.className = 'out error';
+        out.textContent = (doc.errors || [t('writeFail', { msg: '' })]).join('\n');
+        button.disabled = false;
+        return;
+      }
+      const lines = [doc.message, ''];
+      for (const change of doc.changes || []) lines.push(`✎ ${change.file} — ${change.what}`);
+      if ((doc.notes || []).length) lines.push('', ...doc.notes.map((note) => '· ' + note));
+      out.className = 'out ok';
+      out.textContent = lines.join('\n');
+      $('#form').reset();
+      idTouched = false;
+      licenseCombo.setValues([]);
+      licenseCombo.close();
+      await loadState();
+    } catch (error) {
+      out.className = 'out error';
+      out.textContent = t('writeFail', { msg: error.message });
+      button.disabled = false;
+    }
+  });
+
+  /* ---------- 启动 ---------- */
+  initTheme();
+  applyLocale(guessLocale(), { remember: false });
+  loadState().catch((error) => {
+    for (const old of [...$('#stats').querySelectorAll('.stat')]) old.remove();
+    $('#out').className = 'out error';
+    $('#out').textContent = t('loadFail', { msg: error.message }) + '\n' + t('loadFailHint');
+  });
+})();
+</script>
+</body>
+</html>

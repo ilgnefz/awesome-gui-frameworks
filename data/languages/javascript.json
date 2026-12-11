@@ -1,0 +1,160 @@
+{
+  "id": "javascript",
+  "name": "JavaScript / TypeScript",
+  "color": "#f1e05a",
+  "frameworks": [
+    {
+      "id": "capacitor",
+      "name": "Capacitor",
+      "homepage": "https://capacitorjs.com/",
+      "repo": "ionic-team/capacitor",
+      "tags": [
+        "webview",
+        "hybrid",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "capacitor.png"
+    },
+    {
+      "id": "electron",
+      "name": "Electron",
+      "homepage": "https://www.electronjs.org/",
+      "repo": "electron/electron",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "https://cdn.simpleicons.org/electron"
+    },
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "ionic",
+      "name": "Ionic",
+      "homepage": "https://ionicframework.com/",
+      "repo": "ionic-team/ionic-framework",
+      "tags": [
+        "webview",
+        "hybrid",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "https://cdn.simpleicons.org/ionic"
+    },
+    {
+      "id": "neutralinojs",
+      "name": "Neutralinojs",
+      "homepage": "https://neutralino.js.org/",
+      "repo": "neutralinojs/neutralinojs",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "neutralinojs.png"
+    },
+    {
+      "id": "niva",
+      "name": "Niva",
+      "homepage": "https://bramblex.github.io/niva/",
+      "repo": "bramblex/niva",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "niva.png"
+    },
+    {
+      "id": "nodegui-react-nodegui",
+      "name": "NodeGUI / React NodeGUI",
+      "homepage": "https://docs.nodegui.org/",
+      "repo": "nodegui/nodegui",
+      "tags": [
+        "native",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "nodegui.png"
+    },
+    {
+      "id": "nw-js",
+      "name": "NW.js",
+      "homepage": "https://nwjs.io/",
+      "repo": "nwjs/nw.js",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "nw.png"
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "homepage": "https://reactnative.dev/",
+      "repo": "facebook/react-native",
+      "tags": [
+        "native",
+        "declarative",
+        "android",
+        "ios",
+        "windows",
+        "macos"
+      ],
+      "license": "MIT",
+      "icon": "https://cdn.simpleicons.org/react"
+    },
+    {
+      "id": "slint",
+      "name": "Slint",
+      "homepage": "https://slint.dev/",
+      "repo": "slint-ui/slint",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "GPL-3.0 / Commercial",
+      "icon": "slint.png"
+    }
+  ]
+}

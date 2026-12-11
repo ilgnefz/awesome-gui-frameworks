@@ -1,0 +1,62 @@
+{
+  "id": "haskell",
+  "name": "Haskell",
+  "color": "#5e5086",
+  "frameworks": [
+    {
+      "id": "dear-imgui-hs",
+      "name": "Dear ImGui.hs",
+      "repo": "haskell-game/dear-imgui.hs",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "haskell-game.png"
+    },
+    {
+      "id": "haskell-gi",
+      "name": "Haskell-gi",
+      "repo": "haskell-gi/haskell-gi",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": ""
+    },
+    {
+      "id": "monomer",
+      "name": "Monomer",
+      "repo": "fjvallarino/monomer",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": ""
+    },
+    {
+      "id": "threepenny-gui",
+      "name": "Threepenny-gui",
+      "homepage": "https://hackage.haskell.org/package/threepenny-gui",
+      "repo": "HeinrichApfelmus/threepenny-gui",
+      "tags": [
+        "browser",
+        "hybrid",
+        "web"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": ""
+    }
+  ]
+}

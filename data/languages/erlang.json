@@ -1,0 +1,36 @@
+{
+  "id": "erlang",
+  "name": "Erlang",
+  "color": "#a90533",
+  "frameworks": [
+    {
+      "id": "wxerlang",
+      "name": "WxErlang",
+      "homepage": "https://www.erlang.org/doc/apps/wx/",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": ""
+    },
+    {
+      "id": "erlang-gui",
+      "name": "Erlang GUI",
+      "repo": "leostera/erlang-gui",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "",
+      "status": "beta",
+      "icon": ""
+    }
+  ]
+}

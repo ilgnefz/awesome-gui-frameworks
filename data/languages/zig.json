@@ -1,0 +1,122 @@
+{
+  "id": "zig",
+  "name": "Zig",
+  "color": "#f7a41d",
+  "frameworks": [
+    {
+      "id": "capy",
+      "name": "Capy",
+      "homepage": "https://capy-ui.org/",
+      "repo": "capy-ui/capy",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "linux",
+        "web"
+      ],
+      "license": "MPL-2.0",
+      "icon": "capy.png"
+    },
+    {
+      "id": "dvui",
+      "name": "DVUI",
+      "homepage": "https://david-vanderson.github.io/",
+      "repo": "david-vanderson/dvui",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "dvui.png"
+    },
+    {
+      "id": "gooey-zig",
+      "name": "Gooey (Zig)",
+      "repo": "duanebester/gooey",
+      "tags": [
+        "immediate-mode",
+        "retained-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "gooey.png"
+    },
+    {
+      "id": "knots",
+      "name": "Knots",
+      "homepage": "https://knotsui.com/",
+      "repo": "knots-ui/knots",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "webui-zig",
+      "name": "WebUI (Zig)",
+      "homepage": "https://webui.me/",
+      "repo": "webui-dev/zig-webui",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "webui_zig.png"
+    },
+    {
+      "id": "webview-zig",
+      "name": "Webview-zig",
+      "repo": "thechampagne/webview-zig",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "zigui",
+      "name": "ZIGUI",
+      "repo": "John-Doe-Him/ZIGUI",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "linux"
+      ],
+      "license": "",
+      "icon": "zigui.png"
+    },
+    {
+      "id": "zigui-gpu",
+      "name": "Zigui GPU",
+      "repo": "li127103/zigui",
+      "tags": [
+        "self-rendered",
+        "immediate-mode",
+        "windows",
+        "linux"
+      ],
+      "license": "",
+      "icon": ""
+    }
+  ]
+}

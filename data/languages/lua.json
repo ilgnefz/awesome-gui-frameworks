@@ -1,0 +1,22 @@
+{
+  "id": "lua",
+  "name": "Lua",
+  "color": "#2c2d72",
+  "frameworks": [
+    {
+      "id": "iup",
+      "name": "IUP",
+      "homepage": "https://www.tecgraf.puc-rio.br/iup/",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "license": "MIT",
+      "icon": "iup.png"
+    }
+  ]
+}

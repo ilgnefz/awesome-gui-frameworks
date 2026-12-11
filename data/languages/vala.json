@@ -1,0 +1,22 @@
+{
+  "id": "vala",
+  "name": "Vala",
+  "color": "#fbe0a3",
+  "frameworks": [
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "id": "python",
+  "name": "Python",
+  "color": "#3572a5",
+  "frameworks": [
+    {
+      "id": "customtkinter",
+      "name": "CustomTkinter",
+      "repo": "TomSchimansky/CustomTkinter",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "custom-tkinter.png"
+    },
+    {
+      "id": "dear-pygui",
+      "name": "Dear PyGui",
+      "repo": "hoffstadt/DearPyGui",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "dear-pygui.png"
+    },
+    {
+      "id": "flet",
+      "name": "Flet",
+      "homepage": "https://flet.dev/",
+      "repo": "flet-dev/flet",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "web",
+        "android",
+        "ios"
+      ],
+      "license": "Apache-2.0",
+      "icon": "flet.png"
+    },
+    {
+      "id": "gooey",
+      "name": "Gooey",
+      "repo": "chriskiehl/Gooey",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "iup",
+      "name": "IUP",
+      "homepage": "https://www.tecgraf.puc-rio.br/iup/",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "license": "MIT",
+      "icon": "iup.png"
+    },
+    {
+      "id": "kivy",
+      "name": "Kivy",
+      "homepage": "https://kivy.org/",
+      "repo": "kivy/kivy",
+      "tags": [
+        "retained-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "license": "MIT",
+      "icon": "kivy.png"
+    },
+    {
+      "id": "nanogui",
+      "name": "NanoGUI",
+      "homepage": "",
+      "repo": "mitsuba-renderer/nanogui",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "nanogui.png"
+    },
+    {
+      "id": "nicegui",
+      "name": "NiceGUI",
+      "homepage": "https://nicegui.io/",
+      "repo": "zauberzeug/nicegui",
+      "tags": [
+        "browser",
+        "webview",
+        "hybrid",
+        "declarative",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "nicegui.png"
+    },
+    {
+      "id": "pyqt",
+      "name": "PyQt",
+      "homepage": "https://riverbankcomputing.com/",
+      "tags": [
+        "native",
+        "retained-mode",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "GPL-3.0 / Commercial",
+      "icon": "https://cdn.simpleicons.org/qt"
+    },
+    {
+      "id": "pyqt-pyside-qt-for-python",
+      "name": "PySide (Qt for Python)",
+      "homepage": "https://www.qt.io/qt-for-python",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "GPL-3.0 / LGPL-3.0 / Commercial",
+      "icon": "https://cdn.simpleicons.org/qt"
+    },
+    {
+      "id": "pysimplegui",
+      "name": "PySimpleGUI",
+      "homepage": "https://www.pysimplegui.com/",
+      "repo": "PySimpleGUI/PySimpleGUI",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "",
+      "icon": "pysimple.png"
+    },
+    {
+      "id": "slint",
+      "name": "Slint",
+      "homepage": "https://slint.dev/",
+      "repo": "slint-ui/slint",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "GPL-3.0 / Commercial",
+      "icon": "slint.png"
+    },
+    {
+      "id": "tkinter",
+      "name": "Tkinter",
+      "homepage": "https://docs.python.org/3/library/tkinter.html",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "PSF",
+      "icon": "python.png"
+    },
+    {
+      "id": "wxpython",
+      "name": "wxPython",
+      "homepage": "https://wxpython.org/",
+      "repo": "wxWidgets/Phoenix",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "wxWindows",
+      "icon": "wxpython.png"
+    }
+  ]
+}

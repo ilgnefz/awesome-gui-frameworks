@@ -1,0 +1,296 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "color": "#dea584",
+  "frameworks": [
+    {
+      "id": "cpui",
+      "name": "CPUI",
+      "homepage": "https://cpui.io/",
+      "repo": "DEEIX-AI/cpui",
+      "tags": [
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": "cpui.svg"
+    },
+    {
+      "id": "deft",
+      "name": "Deft",
+      "homepage": "https://deft-ui.github.io/",
+      "repo": "deft-ui/deft",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "dioxus",
+      "name": "Dioxus",
+      "homepage": "https://dioxuslabs.com/",
+      "repo": "DioxusLabs/dioxus",
+      "tags": [
+        "webview",
+        "hybrid",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "license": "MIT / Apache-2.0",
+      "icon": "dioxus.png"
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "homepage": "https://linebender.org/druid/",
+      "repo": "linebender/druid",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT / Apache-2.0",
+      "status": "archived",
+      "icon": ""
+    },
+    {
+      "id": "egui",
+      "name": "Egui",
+      "homepage": "https://www.egui.rs/",
+      "repo": "emilk/egui",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "license": "MIT / Apache-2.0",
+      "icon": "egui.png"
+    },
+    {
+      "id": "floem",
+      "name": "Floem",
+      "homepage": "https://lap.dev/floem/",
+      "repo": "lapce/floem",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "floem.svg"
+    },
+    {
+      "id": "gpui-kit",
+      "name": "GPUI Kit",
+      "homepage": "https://gpui-kit.com/",
+      "repo": "longbridge/gpui-kit",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "",
+      "icon": "gpui-kit.svg"
+    },
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "iced",
+      "name": "Iced",
+      "homepage": "https://iced.rs/",
+      "repo": "iced-rs/iced",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "iced.svg"
+    },
+    {
+      "id": "mirui",
+      "name": "Mirui",
+      "homepage": "https://mirui.rs/",
+      "repo": "W-Mai/mirui",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "embedded",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "mirui.svg"
+    },
+    {
+      "id": "relm4",
+      "name": "Relm4",
+      "homepage": "https://relm4.org/",
+      "repo": "Relm4/Relm4",
+      "tags": [
+        "native",
+        "declarative",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "MIT",
+      "icon": "relm4.svg"
+    },
+    {
+      "id": "slint",
+      "name": "Slint",
+      "homepage": "https://slint.dev/",
+      "repo": "slint-ui/slint",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "embedded"
+      ],
+      "license": "GPL-3.0 / Commercial",
+      "icon": "slint.png"
+    },
+    {
+      "id": "snow-ui",
+      "name": "Snow UI",
+      "homepage": "https://snow-ui.dev/",
+      "repo": "snow-ui-rs/snow-ui",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "Apache-2.0",
+      "icon": "snow-ui.svg"
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri",
+      "homepage": "https://tauri.app/",
+      "repo": "tauri-apps/tauri",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "license": "MIT / Apache-2.0",
+      "icon": "https://cdn.simpleicons.org/tauri"
+    },
+    {
+      "id": "tgui-rs",
+      "name": "Tgui (Rust)",
+      "homepage": "https://taoyuan11.github.io/tgui/",
+      "repo": "taoyuan11/tgui",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": "tgui.png"
+    },
+    {
+      "id": "waft",
+      "name": "Waft",
+      "homepage": "https://waft.rs/",
+      "repo": "waos-dev/waft",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "waft.svg"
+    },
+    {
+      "id": "xilem",
+      "name": "Xilem",
+      "homepage": "https://linebender.org/",
+      "repo": "linebender/xilem",
+      "tags": [
+        "declarative",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "status": "beta",
+      "icon": ""
+    },
+    {
+      "id": "zsui",
+      "name": "ZSUI",
+      "homepage": "",
+      "repo": "qiu7824/zsui",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MPL-2.0",
+      "status": "beta"
+    }
+  ]
+}

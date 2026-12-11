@@ -1,0 +1,2534 @@
+{
+  "meta": {
+    "repo": "https://github.com/ilgnefz/awesome-gui-frameworks",
+    "updated": "2026-12-11"
+  },
+  "languages": [
+    {
+      "id": "c",
+      "name": "C",
+      "color": "#555555",
+      "frameworks": [
+        {
+          "id": "core-ui",
+          "name": "Core UI",
+          "homepage": "https://ghboke.github.io/core-ui/",
+          "repo": "ghboke/core-ui",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows"
+          ],
+          "license": "MIT",
+          "icon": "cure-ui.svg"
+        },
+        {
+          "id": "cui",
+          "name": "CUI",
+          "homepage": "https://yappologistic.github.io/CUI/",
+          "repo": "yappologistic/CUI",
+          "tags": [
+            "immediate-mode",
+            "native",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "cui.svg"
+        },
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "iup",
+          "name": "IUP",
+          "homepage": "https://www.tecgraf.puc-rio.br/iup/",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "linux",
+            "macos"
+          ],
+          "license": "MIT",
+          "icon": "iup.png",
+          "iconTone": "light"
+        },
+        {
+          "id": "lcui",
+          "name": "LCUI",
+          "homepage": "https://lcui.dev/",
+          "repo": "lc-soft/LCUI",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "MIT",
+          "icon": "lcui.png"
+        },
+        {
+          "id": "libagar",
+          "name": "LibAgar",
+          "homepage": "https://libagar.org/",
+          "repo": "JulNadeauCA/libagar",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "BSD-2-Clause",
+          "icon": "agar.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "libui",
+          "name": "Libui",
+          "homepage": "",
+          "repo": "andlabs/libui",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT"
+        },
+        {
+          "id": "libui-ng",
+          "name": "Libui-ng",
+          "homepage": "https://libui-ng.github.io/libui-ng/",
+          "repo": "libui-ng/libui-ng",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT"
+        },
+        {
+          "id": "lvgl",
+          "name": "LVGL",
+          "homepage": "https://lvgl.io/",
+          "repo": "lvgl/lvgl",
+          "tags": [
+            "retained-mode",
+            "self-rendered",
+            "embedded"
+          ],
+          "license": "MIT",
+          "icon": "lvgl.svg"
+        },
+        {
+          "id": "minigui",
+          "name": "MiniGUI",
+          "homepage": "https://minigui.fmsoft.cn/",
+          "repo": "",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "embedded",
+            "linux",
+            "windows"
+          ],
+          "license": "GPL-3.0 / Commercial",
+          "icon": "minigui.png"
+        },
+        {
+          "id": "nuklear",
+          "name": "Nuklear",
+          "homepage": "https://immediate-mode-ui.github.io/Nuklear",
+          "repo": "Immediate-Mode-UI/Nuklear",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "MIT / Public Domain",
+          "icon": ""
+        },
+        {
+          "id": "webview",
+          "name": "WebView",
+          "repo": "webview/webview",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "webview.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "ymgui",
+          "name": "YMGUI",
+          "homepage": "",
+          "repo": "Yao-Mi/YMGUI",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "embedded",
+            "linux",
+            "windows",
+            "android"
+          ],
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "color": "#f34b7d",
+      "frameworks": [
+        {
+          "id": "boost-ui",
+          "name": "Boost.UI",
+          "homepage": "https://kosenko.github.io/boost.ui/",
+          "repo": "kosenko/ui",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSL-1.0"
+        },
+        {
+          "id": "cegui",
+          "name": "CEGUI",
+          "homepage": "https://cegui.org.uk/",
+          "repo": "",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "MIT",
+          "icon": "cegui.png"
+        },
+        {
+          "id": "copperspice",
+          "name": "CopperSpice",
+          "homepage": "https://www.copperspice.com/",
+          "repo": "copperspice/copperspice",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "",
+          "icon": "copperspice.png"
+        },
+        {
+          "id": "dear-imgui",
+          "name": "Dear ImGui",
+          "homepage": "https://www.dearimgui.com/",
+          "repo": "ocornut/imgui",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "dui",
+          "name": "DUI",
+          "homepage": "",
+          "repo": "xland/DUI",
+          "tags": [
+            "self-rendered",
+            "windows"
+          ],
+          "license": "MIT"
+        },
+        {
+          "id": "duilib",
+          "name": "Duilib",
+          "homepage": "",
+          "repo": "duilib/duilib",
+          "tags": [
+            "self-rendered",
+            "windows"
+          ],
+          "license": "MIT"
+        },
+        {
+          "id": "elements",
+          "name": "Elements",
+          "homepage": "http://cycfi.github.io/elements/",
+          "repo": "cycfi/elements",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "",
+          "icon": "elements.png"
+        },
+        {
+          "id": "fltk",
+          "name": "FLTK",
+          "homepage": "https://www.fltk.org/",
+          "repo": "fltk/fltk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "LGPL-2.0-or-later",
+          "icon": "fltk.png"
+        },
+        {
+          "id": "fox-toolkit",
+          "name": "Fox Toolkit",
+          "homepage": "http://fox-toolkit.org/",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "LGPL-2.1"
+        },
+        {
+          "id": "glint",
+          "name": "Glint",
+          "homepage": "https://superkraft.io/",
+          "repo": "superkraft-io/glint",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": ""
+        },
+        {
+          "id": "glui",
+          "name": "GLUI",
+          "homepage": "",
+          "repo": "libglui/glui",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Zlib"
+        },
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "gtkmm",
+          "name": "Gtkmm",
+          "homepage": "https://gtkmm.org/",
+          "repo": "GNOME/gtkmm",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": ""
+        },
+        {
+          "id": "guilite",
+          "name": "GuiLite",
+          "homepage": "",
+          "repo": "idea4good/GuiLite",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "embedded",
+            "windows",
+            "linux",
+            "macos",
+            "android"
+          ],
+          "license": "Apache-2.0",
+          "icon": "gui-lite.png"
+        },
+        {
+          "id": "gwork",
+          "name": "GWork",
+          "homepage": "https://billyquith.github.io/GWork/",
+          "repo": "billyquith/GWork",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "gwork.png",
+          "status": "archived"
+        },
+        {
+          "id": "juce",
+          "name": "JUCE",
+          "homepage": "https://juce.com/",
+          "repo": "juce-framework/JUCE",
+          "tags": [
+            "retained-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "ios",
+            "android"
+          ],
+          "license": "AGPL-3.0 / Commercial",
+          "icon": "juce.svg"
+        },
+        {
+          "id": "lgi",
+          "name": "Lgi",
+          "homepage": "https://www.memecode.com/lgi/",
+          "repo": "memecode/lgi",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "LGPL-2.1"
+        },
+        {
+          "id": "mfc",
+          "name": "MFC",
+          "homepage": "https://learn.microsoft.com/zh-cn/cpp/mfc/mfc-desktop-applications?view=msvc-180",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows"
+          ],
+          "license": "Commercial",
+          "icon": "microsoft.png"
+        },
+        {
+          "id": "nana",
+          "name": "Nana",
+          "homepage": "https://nana.acemind.cn/",
+          "repo": "cnjinhao/nana",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSL-1.0"
+        },
+        {
+          "id": "nanogui",
+          "name": "NanoGUI",
+          "homepage": "",
+          "repo": "mitsuba-renderer/nanogui",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "web"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "nanogui.png"
+        },
+        {
+          "id": "neogfx",
+          "name": "NeoGFX",
+          "homepage": "https://neogfx.org/",
+          "repo": "",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "",
+          "icon": "neogfx.png"
+        },
+        {
+          "id": "qt",
+          "name": "Qt",
+          "homepage": "https://www.qt.io/",
+          "repo": "qt/qtbase",
+          "tags": [
+            "retained-mode",
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "embedded"
+          ],
+          "license": "LGPL-3.0 / Commercial",
+          "icon": "https://cdn.simpleicons.org/qt"
+        },
+        {
+          "id": "sciter",
+          "name": "Sciter",
+          "homepage": "https://sciter.com/",
+          "repo": "",
+          "tags": [
+            "self-rendered",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Commercial",
+          "icon": "sciter.png"
+        },
+        {
+          "id": "sfgui",
+          "name": "SFGUI",
+          "homepage": "",
+          "repo": "TankOs/SFGUI",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Zlib"
+        },
+        {
+          "id": "slint",
+          "name": "Slint",
+          "homepage": "https://slint.dev/",
+          "repo": "slint-ui/slint",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "GPL-3.0 / Commercial",
+          "icon": "slint.png"
+        },
+        {
+          "id": "soui",
+          "name": "SOUI",
+          "homepage": "https://www.soui.com.cn/",
+          "repo": "soui4/soui",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "ios",
+            "android",
+            "web",
+            "embedded"
+          ],
+          "license": "Custom",
+          "icon": "soui.png"
+        },
+        {
+          "id": "tgui",
+          "name": "TGUI",
+          "homepage": "https://tgui.eu/",
+          "repo": "texus/TGUI",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Zlib"
+        },
+        {
+          "id": "upp",
+          "name": "U++",
+          "homepage": "https://www.ultimatepp.org/",
+          "repo": "ultimatepp/ultimatepp",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSD-2-Clause",
+          "icon": "upp.png"
+        },
+        {
+          "id": "webview",
+          "name": "WebView",
+          "repo": "webview/webview",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "webview.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "wxwidgets",
+          "name": "wxWidgets",
+          "homepage": "https://www.wxwidgets.org/",
+          "repo": "wxWidgets/wxWidgets",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "wxWindows",
+          "icon": "wxwidgets.png"
+        }
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C# / .NET",
+      "color": "#68217a",
+      "frameworks": [
+        {
+          "id": "net-maui",
+          "name": ".NET MAUI",
+          "homepage": "https://dotnet.microsoft.com/apps/maui",
+          "repo": "dotnet/maui",
+          "tags": [
+            "native",
+            "declarative",
+            "windows",
+            "macos",
+            "android",
+            "ios"
+          ],
+          "license": "MIT",
+          "icon": ".net.png"
+        },
+        {
+          "id": "avalonia",
+          "name": "Avalonia",
+          "homepage": "https://avaloniaui.net/",
+          "repo": "AvaloniaUI/Avalonia",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "avalonia.svg"
+        },
+        {
+          "id": "console-gui",
+          "name": "ConsoleGUI",
+          "repo": "TomaszRewak/C-sharp-console-gui-framework",
+          "tags": [
+            "self-rendered",
+            "immediate-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "eto-forms",
+          "name": "Eto.Forms",
+          "repo": "picoe/Eto",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "eto.forms.svg",
+          "iconTone": "dark"
+        },
+        {
+          "id": "photino",
+          "name": "Photino",
+          "homepage": "https://www.tryphotino.io/",
+          "repo": "tryphotino/photino.NET",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": "photino.png"
+        },
+        {
+          "id": "spectre-console",
+          "name": "Spectre.Console",
+          "homepage": "https://spectreconsole.net/",
+          "repo": "spectreconsole/spectre.console",
+          "tags": [
+            "self-rendered",
+            "immediate-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "spectreconsole.png"
+        },
+        {
+          "id": "terminal.gui",
+          "name": "Terminal.Gui",
+          "homepage": "https://tui-cs.github.io/Terminal.Gui/",
+          "repo": "tui-cs/Terminal.Gui",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "terminal.gui.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "uno-platform",
+          "name": "Uno Platform",
+          "homepage": "https://platform.uno/",
+          "repo": "unoplatform/uno",
+          "tags": [
+            "native",
+            "declarative",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "Apache-2.0",
+          "icon": "uno-platform.png"
+        },
+        {
+          "id": "uwp",
+          "name": "UWP",
+          "homepage": "https://learn.microsoft.com/windows/uwp/",
+          "tags": [
+            "native",
+            "retained-mode",
+            "declarative",
+            "windows"
+          ],
+          "license": "",
+          "status": "archived",
+          "icon": "microsoft.png"
+        },
+        {
+          "id": "windows-forms",
+          "name": "Windows Forms",
+          "homepage": "https://learn.microsoft.com/dotnet/desktop/winforms/",
+          "repo": "dotnet/winforms",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows"
+          ],
+          "license": "MIT",
+          "icon": ".net.png"
+        },
+        {
+          "id": "winui",
+          "name": "WinUI",
+          "homepage": "https://learn.microsoft.com/windows/apps/winui/",
+          "repo": "microsoft/microsoft-ui-xaml",
+          "tags": [
+            "native",
+            "retained-mode",
+            "declarative",
+            "windows"
+          ],
+          "license": "MIT",
+          "icon": "winui.png"
+        },
+        {
+          "id": "wpf",
+          "name": "WPF",
+          "homepage": "https://learn.microsoft.com/dotnet/desktop/wpf/",
+          "repo": "dotnet/wpf",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows"
+          ],
+          "license": "MIT",
+          "icon": ".net.png"
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "color": "#00b4ab",
+      "frameworks": [
+        {
+          "id": "flutter",
+          "name": "Flutter",
+          "homepage": "https://flutter.dev/",
+          "repo": "flutter/flutter",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "web",
+            "embedded"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "flutter.svg"
+        }
+      ]
+    },
+    {
+      "id": "erlang",
+      "name": "Erlang",
+      "color": "#a90533",
+      "frameworks": [
+        {
+          "id": "erlang-gui",
+          "name": "Erlang GUI",
+          "repo": "leostera/erlang-gui",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "",
+          "status": "beta",
+          "icon": ""
+        },
+        {
+          "id": "wxerlang",
+          "name": "WxErlang",
+          "homepage": "https://www.erlang.org/doc/apps/wx/",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "color": "#00add8",
+      "frameworks": [
+        {
+          "id": "cogent-core",
+          "name": "Cogent Core",
+          "homepage": "https://cogentcore.org/",
+          "repo": "cogentcore/core",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "web"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "cogentcore.png"
+        },
+        {
+          "id": "dxui",
+          "name": "DXUI",
+          "homepage": "https://dxui-org.github.io/",
+          "repo": "dxui-org/dxui",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "dxui.png"
+        },
+        {
+          "id": "fyne",
+          "name": "Fyne",
+          "homepage": "https://fyne.io/",
+          "repo": "fyne-io/fyne",
+          "tags": [
+            "retained-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "fyne.png"
+        },
+        {
+          "id": "gallium",
+          "name": "Gallium",
+          "repo": "alexflint/gallium",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "gio-ui",
+          "name": "Gio UI",
+          "homepage": "https://gioui.org/",
+          "repo": "gioui/gio",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "MIT / Unlicense",
+          "icon": "gio-ui.svg"
+        },
+        {
+          "id": "giu",
+          "name": "Giu",
+          "repo": "AllenDang/giu",
+          "tags": [
+            "self-rendered",
+            "immediate-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "go-gtk",
+          "name": "Go-gtk",
+          "repo": "mattn/go-gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": ""
+        },
+        {
+          "id": "go-gui",
+          "name": "Go-Gui",
+          "homepage": "https://go-gui.com/",
+          "repo": "go-gui-org/go-gui",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "gogpu",
+          "name": "GoGPU",
+          "repo": "gogpu/gogpu",
+          "tags": [
+            "self-rendered",
+            "immediate-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "gogpu.png"
+        },
+        {
+          "id": "goneovim",
+          "name": "GoNeovim",
+          "repo": "akiyosi/goneovim",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "gotk3",
+          "name": "Gotk3",
+          "repo": "gotk3/gotk3",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "ISC",
+          "icon": "gotk3.png"
+        },
+        {
+          "id": "goui",
+          "name": "Goui",
+          "homepage": "https://golang-gui.github.io/",
+          "repo": "golang-gui/goui",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "goui.png"
+        },
+        {
+          "id": "govcl",
+          "name": "GoVCL",
+          "repo": "ying32/govcl",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": ""
+        },
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "guark",
+          "name": "Guark",
+          "repo": "guark/guark",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "guark.png"
+        },
+        {
+          "id": "guis",
+          "name": "Guis",
+          "repo": "2252688138/guis",
+          "tags": [
+            "self-rendered",
+            "immediate-mode",
+            "windows",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "lorca",
+          "name": "Lorca",
+          "repo": "zserge/lorca",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "status": "archived",
+          "icon": "lorca.png"
+        },
+        {
+          "id": "mygo",
+          "name": "MyGo",
+          "homepage": "https://mygo.run/",
+          "repo": "egoist/mygo",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "my-go.svg"
+        },
+        {
+          "id": "tk9.0",
+          "name": "Tk9.0",
+          "repo": "https://gitlab.com/cznic/tk9.0",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "tk9.0.png"
+        },
+        {
+          "id": "viva",
+          "name": "Viva",
+          "homepage": "https://vivaui.dev/",
+          "repo": "vivaui/viva",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": "viva.svg"
+        },
+        {
+          "id": "vugu",
+          "name": "Vugu",
+          "homepage": "https://www.vugu.org/",
+          "repo": "vugu/vugu",
+          "tags": [
+            "webview",
+            "hybrid",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "vugu.png"
+        },
+        {
+          "id": "wails",
+          "name": "Wails",
+          "homepage": "https://wails.io/",
+          "repo": "wailsapp/wails",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "wails.svg",
+          "iconTone": "dark"
+        }
+      ]
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "color": "#5e5086",
+      "frameworks": [
+        {
+          "id": "dear-imgui-hs",
+          "name": "Dear ImGui.hs",
+          "repo": "haskell-game/dear-imgui.hs",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "haskell-game.png"
+        },
+        {
+          "id": "haskell-gi",
+          "name": "Haskell-gi",
+          "repo": "haskell-gi/haskell-gi",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": ""
+        },
+        {
+          "id": "monomer",
+          "name": "Monomer",
+          "repo": "fjvallarino/monomer",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": ""
+        },
+        {
+          "id": "threepenny-gui",
+          "name": "Threepenny-gui",
+          "homepage": "https://hackage.haskell.org/package/threepenny-gui",
+          "repo": "HeinrichApfelmus/threepenny-gui",
+          "tags": [
+            "browser",
+            "hybrid",
+            "web"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "color": "#b07219",
+      "frameworks": [
+        {
+          "id": "codename-one",
+          "name": "Codename One",
+          "homepage": "https://www.codenameone.com/",
+          "repo": "codenameone/CodenameOne",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "ios",
+            "android",
+            "web"
+          ],
+          "license": "GPL-2.0 + Classpath Exception",
+          "icon": "codename-one.png"
+        },
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "javafx",
+          "name": "JavaFX",
+          "homepage": "https://openjfx.io/",
+          "repo": "openjdk/jfx",
+          "tags": [
+            "retained-mode",
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "GPL-2.0 + Classpath Exception",
+          "icon": ""
+        },
+        {
+          "id": "swing",
+          "name": "Swing",
+          "homepage": "https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/package-summary.html",
+          "repo": "openjdk/jdk",
+          "tags": [
+            "retained-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "GPL-2.0 + Classpath Exception",
+          "icon": ""
+        },
+        {
+          "id": "swt",
+          "name": "SWT",
+          "homepage": "https://www.eclipse.org/swt/",
+          "repo": "eclipse-platform/eclipse.platform.swt",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "EPL-2.0",
+          "icon": "eclipse.svg"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript / TypeScript",
+      "color": "#f1e05a",
+      "frameworks": [
+        {
+          "id": "capacitor",
+          "name": "Capacitor",
+          "homepage": "https://capacitorjs.com/",
+          "repo": "ionic-team/capacitor",
+          "tags": [
+            "webview",
+            "hybrid",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "capacitor.png"
+        },
+        {
+          "id": "electron",
+          "name": "Electron",
+          "homepage": "https://www.electronjs.org/",
+          "repo": "electron/electron",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "https://cdn.simpleicons.org/electron"
+        },
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "ionic",
+          "name": "Ionic",
+          "homepage": "https://ionicframework.com/",
+          "repo": "ionic-team/ionic-framework",
+          "tags": [
+            "webview",
+            "hybrid",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "https://cdn.simpleicons.org/ionic"
+        },
+        {
+          "id": "neutralinojs",
+          "name": "Neutralinojs",
+          "homepage": "https://neutralino.js.org/",
+          "repo": "neutralinojs/neutralinojs",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "neutralinojs.png"
+        },
+        {
+          "id": "niva",
+          "name": "Niva",
+          "homepage": "https://bramblex.github.io/niva/",
+          "repo": "bramblex/niva",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "niva.png"
+        },
+        {
+          "id": "nodegui-react-nodegui",
+          "name": "NodeGUI / React NodeGUI",
+          "homepage": "https://docs.nodegui.org/",
+          "repo": "nodegui/nodegui",
+          "tags": [
+            "native",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "nodegui.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "nw-js",
+          "name": "NW.js",
+          "homepage": "https://nwjs.io/",
+          "repo": "nwjs/nw.js",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "nw.png"
+        },
+        {
+          "id": "react-native",
+          "name": "React Native",
+          "homepage": "https://reactnative.dev/",
+          "repo": "facebook/react-native",
+          "tags": [
+            "native",
+            "declarative",
+            "android",
+            "ios",
+            "windows",
+            "macos"
+          ],
+          "license": "MIT",
+          "icon": "https://cdn.simpleicons.org/react"
+        },
+        {
+          "id": "slint",
+          "name": "Slint",
+          "homepage": "https://slint.dev/",
+          "repo": "slint-ui/slint",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "GPL-3.0 / Commercial",
+          "icon": "slint.png"
+        }
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "color": "#a97bff",
+      "frameworks": [
+        {
+          "id": "codename-one",
+          "name": "Codename One",
+          "homepage": "https://www.codenameone.com/",
+          "repo": "codenameone/CodenameOne",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "ios",
+            "android",
+            "web"
+          ],
+          "license": "GPL-2.0 + Classpath Exception",
+          "icon": "codename-one.png"
+        },
+        {
+          "id": "compose-multiplatform",
+          "name": "Compose Multiplatform",
+          "homepage": "https://www.jetbrains.com/compose-multiplatform/",
+          "repo": "JetBrains/compose-multiplatform",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "android",
+            "ios",
+            "web",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": "compose-multiplatform.svg"
+        }
+      ]
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "color": "#2c2d72",
+      "frameworks": [
+        {
+          "id": "iup",
+          "name": "IUP",
+          "homepage": "https://www.tecgraf.puc-rio.br/iup/",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "linux",
+            "macos"
+          ],
+          "license": "MIT",
+          "icon": "iup.png",
+          "iconTone": "light"
+        }
+      ]
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "color": "#0298c3",
+      "frameworks": [
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "prima",
+          "name": "Prima",
+          "homepage": "http://www.prima.eu.org/",
+          "repo": "dk/Prima",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSD-2-Clause",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "color": "#3572a5",
+      "frameworks": [
+        {
+          "id": "customtkinter",
+          "name": "CustomTkinter",
+          "repo": "TomSchimansky/CustomTkinter",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "custom-tkinter.png"
+        },
+        {
+          "id": "dear-pygui",
+          "name": "Dear PyGui",
+          "repo": "hoffstadt/DearPyGui",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "dear-pygui.png"
+        },
+        {
+          "id": "flet",
+          "name": "Flet",
+          "homepage": "https://flet.dev/",
+          "repo": "flet-dev/flet",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "web",
+            "android",
+            "ios"
+          ],
+          "license": "Apache-2.0",
+          "icon": "flet.png"
+        },
+        {
+          "id": "gooey",
+          "name": "Gooey",
+          "repo": "chriskiehl/Gooey",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "iup",
+          "name": "IUP",
+          "homepage": "https://www.tecgraf.puc-rio.br/iup/",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "linux",
+            "macos"
+          ],
+          "license": "MIT",
+          "icon": "iup.png",
+          "iconTone": "light"
+        },
+        {
+          "id": "kivy",
+          "name": "Kivy",
+          "homepage": "https://kivy.org/",
+          "repo": "kivy/kivy",
+          "tags": [
+            "retained-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios"
+          ],
+          "license": "MIT",
+          "icon": "kivy.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "nanogui",
+          "name": "NanoGUI",
+          "homepage": "",
+          "repo": "mitsuba-renderer/nanogui",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux",
+            "web"
+          ],
+          "license": "BSD-3-Clause",
+          "icon": "nanogui.png"
+        },
+        {
+          "id": "nicegui",
+          "name": "NiceGUI",
+          "homepage": "https://nicegui.io/",
+          "repo": "zauberzeug/nicegui",
+          "tags": [
+            "browser",
+            "webview",
+            "hybrid",
+            "declarative",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "nicegui.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "pyqt",
+          "name": "PyQt",
+          "homepage": "https://riverbankcomputing.com/",
+          "tags": [
+            "native",
+            "retained-mode",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "GPL-3.0 / Commercial",
+          "icon": "https://cdn.simpleicons.org/qt"
+        },
+        {
+          "id": "pyqt-pyside-qt-for-python",
+          "name": "PySide (Qt for Python)",
+          "homepage": "https://www.qt.io/qt-for-python",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "GPL-3.0 / LGPL-3.0 / Commercial",
+          "icon": "https://cdn.simpleicons.org/qt"
+        },
+        {
+          "id": "pysimplegui",
+          "name": "PySimpleGUI",
+          "homepage": "https://www.pysimplegui.com/",
+          "repo": "PySimpleGUI/PySimpleGUI",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "",
+          "icon": "pysimple.png"
+        },
+        {
+          "id": "slint",
+          "name": "Slint",
+          "homepage": "https://slint.dev/",
+          "repo": "slint-ui/slint",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "GPL-3.0 / Commercial",
+          "icon": "slint.png"
+        },
+        {
+          "id": "tkinter",
+          "name": "Tkinter",
+          "homepage": "https://docs.python.org/3/library/tkinter.html",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "PSF",
+          "icon": "python.png"
+        },
+        {
+          "id": "wxpython",
+          "name": "wxPython",
+          "homepage": "https://wxpython.org/",
+          "repo": "wxWidgets/Phoenix",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "wxWindows",
+          "icon": "wxpython.png"
+        }
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby / JRuby",
+      "color": "#701516",
+      "frameworks": [
+        {
+          "id": "fxruby",
+          "name": "FXRuby",
+          "homepage": "https://rubydoc.info/gems/fxruby/frames",
+          "repo": "larskanis/fxruby",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": ""
+        },
+        {
+          "id": "glimmer-dsl-for-swt",
+          "name": "Glimmer",
+          "repo": "AndyObtiva/glimmer-dsl-swt",
+          "tags": [
+            "native",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "glimmer.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "libui-ruby",
+          "name": "LibUI (Ruby)",
+          "homepage": "https://kojix2.github.io/LibUI/",
+          "repo": "kojix2/LibUI",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "homepage": "https://shoesrb.com/",
+          "repo": "shoes/shoes4",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "shoes.png"
+        },
+        {
+          "id": "tk",
+          "name": "Tk",
+          "repo": "ruby/tk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "BSD-2-Clause",
+          "icon": "https://cdn.simpleicons.org/ruby"
+        },
+        {
+          "id": "wxruby3",
+          "name": "wxRuby3",
+          "homepage": "https://mcorino.github.io/wxRuby3/",
+          "repo": "mcorino/wxRuby3",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "wxruby3.svg"
+        }
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "color": "#dea584",
+      "frameworks": [
+        {
+          "id": "cpui",
+          "name": "CPUI",
+          "homepage": "https://cpui.io/",
+          "repo": "DEEIX-AI/cpui",
+          "tags": [
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": "cpui.svg",
+          "iconTone": "dark"
+        },
+        {
+          "id": "deft",
+          "name": "Deft",
+          "homepage": "https://deft-ui.github.io/",
+          "repo": "deft-ui/deft",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios"
+          ],
+          "license": "MIT"
+        },
+        {
+          "id": "dioxus",
+          "name": "Dioxus",
+          "homepage": "https://dioxuslabs.com/",
+          "repo": "DioxusLabs/dioxus",
+          "tags": [
+            "webview",
+            "hybrid",
+            "declarative",
+            "windows",
+            "macos",
+            "linux",
+            "web"
+          ],
+          "license": "MIT / Apache-2.0",
+          "icon": "dioxus.png"
+        },
+        {
+          "id": "druid",
+          "name": "Druid",
+          "homepage": "https://linebender.org/druid/",
+          "repo": "linebender/druid",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT / Apache-2.0",
+          "status": "archived",
+          "icon": ""
+        },
+        {
+          "id": "egui",
+          "name": "Egui",
+          "homepage": "https://www.egui.rs/",
+          "repo": "emilk/egui",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "web"
+          ],
+          "license": "MIT / Apache-2.0",
+          "icon": "egui.png",
+          "iconTone": "dark"
+        },
+        {
+          "id": "floem",
+          "name": "Floem",
+          "homepage": "https://lap.dev/floem/",
+          "repo": "lapce/floem",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "floem.svg"
+        },
+        {
+          "id": "gpui-kit",
+          "name": "GPUI Kit",
+          "homepage": "https://gpui-kit.com/",
+          "repo": "longbridge/gpui-kit",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "",
+          "icon": "gpui-kit.svg"
+        },
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        },
+        {
+          "id": "iced",
+          "name": "Iced",
+          "homepage": "https://iced.rs/",
+          "repo": "iced-rs/iced",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "iced.svg"
+        },
+        {
+          "id": "mirui",
+          "name": "Mirui",
+          "homepage": "https://mirui.rs/",
+          "repo": "W-Mai/mirui",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "embedded",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "mirui.svg"
+        },
+        {
+          "id": "relm4",
+          "name": "Relm4",
+          "homepage": "https://relm4.org/",
+          "repo": "Relm4/Relm4",
+          "tags": [
+            "native",
+            "declarative",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "MIT",
+          "icon": "relm4.svg"
+        },
+        {
+          "id": "slint",
+          "name": "Slint",
+          "homepage": "https://slint.dev/",
+          "repo": "slint-ui/slint",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux",
+            "embedded"
+          ],
+          "license": "GPL-3.0 / Commercial",
+          "icon": "slint.png"
+        },
+        {
+          "id": "snow-ui",
+          "name": "Snow UI",
+          "homepage": "https://snow-ui.dev/",
+          "repo": "snow-ui-rs/snow-ui",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "Apache-2.0",
+          "icon": "snow-ui.svg"
+        },
+        {
+          "id": "tauri",
+          "name": "Tauri",
+          "homepage": "https://tauri.app/",
+          "repo": "tauri-apps/tauri",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios"
+          ],
+          "license": "MIT / Apache-2.0",
+          "icon": "https://cdn.simpleicons.org/tauri"
+        },
+        {
+          "id": "tgui-rs",
+          "name": "Tgui (Rust)",
+          "homepage": "https://taoyuan11.github.io/tgui/",
+          "repo": "taoyuan11/tgui",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": "tgui.png"
+        },
+        {
+          "id": "waft",
+          "name": "Waft",
+          "homepage": "https://waft.rs/",
+          "repo": "waos-dev/waft",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "web"
+          ],
+          "license": "MIT",
+          "icon": "waft.svg",
+          "iconTone": "dark"
+        },
+        {
+          "id": "xilem",
+          "name": "Xilem",
+          "homepage": "https://linebender.org/",
+          "repo": "linebender/xilem",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "status": "beta",
+          "icon": ""
+        },
+        {
+          "id": "zsui",
+          "name": "ZSUI",
+          "homepage": "",
+          "repo": "qiu7824/zsui",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MPL-2.0",
+          "status": "beta"
+        }
+      ]
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "color": "#c22d40",
+      "frameworks": [
+        {
+          "id": "scala-swing",
+          "name": "Scala Swing",
+          "homepage": "https://otfried.org/scala/gui.html",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": ""
+        },
+        {
+          "id": "scalafx",
+          "name": "ScalaFX",
+          "homepage": "https://www.scalafx.org/",
+          "repo": "scalafx/scalafx",
+          "tags": [
+            "declarative",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "",
+          "icon": "scalafx.png"
+        },
+        {
+          "id": "scalaui",
+          "name": "ScalaUI",
+          "repo": "lolgab/scalaui",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "id": "swift",
+      "name": "Swift / Objective-C",
+      "color": "#f05138",
+      "frameworks": [
+        {
+          "id": "appkit",
+          "name": "AppKit",
+          "homepage": "https://developer.apple.com/documentation/appkit",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "macos"
+          ],
+          "license": "Proprietary",
+          "icon": "https://cdn.simpleicons.org/apple"
+        },
+        {
+          "id": "swiftui",
+          "name": "SwiftUI",
+          "homepage": "https://developer.apple.com/documentation/swiftui/",
+          "repo": "",
+          "tags": [
+            "native",
+            "declarative",
+            "macos",
+            "ios"
+          ],
+          "license": "Proprietary",
+          "icon": "https://cdn.simpleicons.org/apple"
+        },
+        {
+          "id": "uikit",
+          "name": "UIKit",
+          "homepage": "https://developer.apple.com/documentation/uikit",
+          "repo": "",
+          "tags": [
+            "native",
+            "retained-mode",
+            "ios"
+          ],
+          "license": "Proprietary",
+          "icon": "https://cdn.simpleicons.org/apple"
+        }
+      ]
+    },
+    {
+      "id": "vala",
+      "name": "Vala",
+      "color": "#fbe0a3",
+      "frameworks": [
+        {
+          "id": "gtk",
+          "name": "GTK",
+          "homepage": "https://www.gtk.org/",
+          "repo": "GNOME/gtk",
+          "tags": [
+            "native",
+            "retained-mode",
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "icon": "gtk.png"
+        }
+      ]
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "color": "#f7a41d",
+      "frameworks": [
+        {
+          "id": "capy",
+          "name": "Capy",
+          "homepage": "https://capy-ui.org/",
+          "repo": "capy-ui/capy",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "linux",
+            "web"
+          ],
+          "license": "MPL-2.0",
+          "icon": "capy.png"
+        },
+        {
+          "id": "dvui",
+          "name": "DVUI",
+          "homepage": "https://david-vanderson.github.io/",
+          "repo": "david-vanderson/dvui",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "dvui.png"
+        },
+        {
+          "id": "gooey-zig",
+          "name": "Gooey (Zig)",
+          "repo": "duanebester/gooey",
+          "tags": [
+            "immediate-mode",
+            "retained-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "gooey.png"
+        },
+        {
+          "id": "knots",
+          "name": "Knots",
+          "homepage": "https://knotsui.com/",
+          "repo": "knots-ui/knots",
+          "tags": [
+            "immediate-mode",
+            "self-rendered",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "webui-zig",
+          "name": "WebUI (Zig)",
+          "homepage": "https://webui.me/",
+          "repo": "webui-dev/zig-webui",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "webui_zig.png"
+        },
+        {
+          "id": "webview-zig",
+          "name": "Webview-zig",
+          "repo": "thechampagne/webview-zig",
+          "tags": [
+            "webview",
+            "hybrid",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": ""
+        },
+        {
+          "id": "zigui",
+          "name": "ZIGUI",
+          "repo": "John-Doe-Him/ZIGUI",
+          "tags": [
+            "native",
+            "retained-mode",
+            "windows",
+            "linux"
+          ],
+          "license": "",
+          "icon": "zigui.png"
+        },
+        {
+          "id": "zigui-gpu",
+          "name": "Zigui GPU",
+          "repo": "li127103/zigui",
+          "tags": [
+            "self-rendered",
+            "immediate-mode",
+            "windows",
+            "linux"
+          ],
+          "license": "",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

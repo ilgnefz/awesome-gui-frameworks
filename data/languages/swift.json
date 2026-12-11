@@ -1,0 +1,47 @@
+{
+  "id": "swift",
+  "name": "Swift / Objective-C",
+  "color": "#f05138",
+  "frameworks": [
+    {
+      "id": "appkit",
+      "name": "AppKit",
+      "homepage": "https://developer.apple.com/documentation/appkit",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "macos"
+      ],
+      "license": "Proprietary",
+      "icon": "https://cdn.simpleicons.org/apple"
+    },
+    {
+      "id": "swiftui",
+      "name": "SwiftUI",
+      "homepage": "https://developer.apple.com/documentation/swiftui/",
+      "repo": "",
+      "tags": [
+        "native",
+        "declarative",
+        "macos",
+        "ios"
+      ],
+      "license": "Proprietary",
+      "icon": "https://cdn.simpleicons.org/apple"
+    },
+    {
+      "id": "uikit",
+      "name": "UIKit",
+      "homepage": "https://developer.apple.com/documentation/uikit",
+      "repo": "",
+      "tags": [
+        "native",
+        "retained-mode",
+        "ios"
+      ],
+      "license": "Proprietary",
+      "icon": "https://cdn.simpleicons.org/apple"
+    }
+  ]
+}

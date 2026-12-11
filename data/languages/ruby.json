@@ -1,0 +1,95 @@
+{
+  "id": "ruby",
+  "name": "Ruby / JRuby",
+  "color": "#701516",
+  "frameworks": [
+    {
+      "id": "fxruby",
+      "name": "FXRuby",
+      "homepage": "https://rubydoc.info/gems/fxruby/frames",
+      "repo": "larskanis/fxruby",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": ""
+    },
+    {
+      "id": "glimmer-dsl-for-swt",
+      "name": "Glimmer",
+      "repo": "AndyObtiva/glimmer-dsl-swt",
+      "tags": [
+        "native",
+        "declarative",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "glimmer.png"
+    },
+    {
+      "id": "libui-ruby",
+      "name": "LibUI (Ruby)",
+      "homepage": "https://kojix2.github.io/LibUI/",
+      "repo": "kojix2/LibUI",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "shoes",
+      "name": "Shoes",
+      "homepage": "https://shoesrb.com/",
+      "repo": "shoes/shoes4",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "shoes.png"
+    },
+    {
+      "id": "tk",
+      "name": "Tk",
+      "repo": "ruby/tk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSD-2-Clause",
+      "icon": "https://cdn.simpleicons.org/ruby"
+    },
+    {
+      "id": "wxruby3",
+      "name": "wxRuby3",
+      "homepage": "https://mcorino.github.io/wxRuby3/",
+      "repo": "mcorino/wxRuby3",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "wxruby3.svg"
+    }
+  ]
+}

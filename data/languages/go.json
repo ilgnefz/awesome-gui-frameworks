@@ -1,0 +1,330 @@
+{
+  "id": "go",
+  "name": "Go",
+  "color": "#00add8",
+  "frameworks": [
+    {
+      "id": "cogent-core",
+      "name": "Cogent Core",
+      "homepage": "https://cogentcore.org/",
+      "repo": "cogentcore/core",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "cogentcore.png"
+    },
+    {
+      "id": "dxui",
+      "name": "DXUI",
+      "homepage": "https://dxui-org.github.io/",
+      "repo": "dxui-org/dxui",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "dxui.png"
+    },
+    {
+      "id": "fyne",
+      "name": "Fyne",
+      "homepage": "https://fyne.io/",
+      "repo": "fyne-io/fyne",
+      "tags": [
+        "retained-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "fyne.png"
+    },
+    {
+      "id": "gallium",
+      "name": "Gallium",
+      "repo": "alexflint/gallium",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "gio-ui",
+      "name": "Gio UI",
+      "homepage": "https://gioui.org/",
+      "repo": "gioui/gio",
+      "tags": [
+        "immediate-mode",
+        "self-rendered",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "license": "MIT / Unlicense",
+      "icon": "gio-ui.svg"
+    },
+    {
+      "id": "giu",
+      "name": "Giu",
+      "repo": "AllenDang/giu",
+      "tags": [
+        "self-rendered",
+        "immediate-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "go-gtk",
+      "name": "Go-gtk",
+      "repo": "mattn/go-gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": ""
+    },
+    {
+      "id": "go-gui",
+      "name": "Go-Gui",
+      "homepage": "https://go-gui.com/",
+      "repo": "go-gui-org/go-gui",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "gogpu",
+      "name": "GoGPU",
+      "repo": "gogpu/gogpu",
+      "tags": [
+        "self-rendered",
+        "immediate-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "gogpu.png"
+    },
+    {
+      "id": "goneovim",
+      "name": "GoNeovim",
+      "repo": "akiyosi/goneovim",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "gotk3",
+      "name": "Gotk3",
+      "repo": "gotk3/gotk3",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "ISC",
+      "icon": "gotk3.png"
+    },
+    {
+      "id": "goui",
+      "name": "Goui",
+      "homepage": "https://golang-gui.github.io/",
+      "repo": "golang-gui/goui",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "goui.png"
+    },
+    {
+      "id": "govcl",
+      "name": "GoVCL",
+      "repo": "ying32/govcl",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": ""
+    },
+    {
+      "id": "gtk",
+      "name": "GTK",
+      "homepage": "https://www.gtk.org/",
+      "repo": "GNOME/gtk",
+      "tags": [
+        "native",
+        "retained-mode",
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "icon": "gtk.png"
+    },
+    {
+      "id": "guark",
+      "name": "Guark",
+      "repo": "guark/guark",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "guark.png"
+    },
+    {
+      "id": "guis",
+      "name": "Guis",
+      "repo": "2252688138/guis",
+      "tags": [
+        "self-rendered",
+        "immediate-mode",
+        "windows",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": ""
+    },
+    {
+      "id": "lorca",
+      "name": "Lorca",
+      "repo": "zserge/lorca",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "status": "archived",
+      "icon": "lorca.png"
+    },
+    {
+      "id": "mygo",
+      "name": "MyGo",
+      "homepage": "https://mygo.run/",
+      "repo": "egoist/mygo",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "my-go.svg"
+    },
+    {
+      "id": "tk9.0",
+      "name": "Tk9.0",
+      "repo": "https://gitlab.com/cznic/tk9.0",
+      "tags": [
+        "native",
+        "retained-mode",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "BSD-3-Clause",
+      "icon": "tk9.0.png"
+    },
+    {
+      "id": "viva",
+      "name": "Viva",
+      "homepage": "https://vivaui.dev/",
+      "repo": "vivaui/viva",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "Apache-2.0",
+      "icon": "viva.svg"
+    },
+    {
+      "id": "vugu",
+      "name": "Vugu",
+      "homepage": "https://www.vugu.org/",
+      "repo": "vugu/vugu",
+      "tags": [
+        "webview",
+        "hybrid",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "vugu.png"
+    },
+    {
+      "id": "wails",
+      "name": "Wails",
+      "homepage": "https://wails.io/",
+      "repo": "wailsapp/wails",
+      "tags": [
+        "webview",
+        "hybrid",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "license": "MIT",
+      "icon": "wails.svg"
+    }
+  ]
+}
