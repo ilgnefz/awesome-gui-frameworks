@@ -161,6 +161,10 @@ Windows 上用 `python` 或 `py` 都行；预览更省事的做法是直接双�
 
 首次给这个仓库提 PR 的账号，GitHub 默认要维护者点一次「Approve and run workflows」才会开始跑，之后同一账号的 PR 就是全自动的。
 
+另有一个每日任务 `.github/workflows/stars.yml`（「更新 Star 快照」）：每天 02:17 UTC 用内置 `GITHUB_TOKEN` 跑 `scripts/fetch_stars.py`，把 125 个 GitHub 仓库的 Star 数写进 `data/stars.json`。只有数字真的变了才提交，所以不会天天产生空提交；页面首屏直接用这份快照，不再让访客浏览器去撞 GitHub 的 60 次/小时限流。GitLab / Gitee 等非 GitHub 地址会自动跳过（那里没有 Star 可抓）。
+
+`main` 的分支保护只禁强推和删除、没开「必过检查」——开了的话这种机器提交会被 `GH006` 拒掉（直接推送的提交身上没有检查状态）。校验仍然卡在自动合并这一层：`auto-merge.yml` 只在「数据校验」成功后才会排队合并。
+
 ## 许可
 
 代码与文档采用 [MIT](LICENSE)。条目为人工整理，官网、仓库地址与项目状态可能随上游变化；各框架名称、商标与图标归各自权利人所有。

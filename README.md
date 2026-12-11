@@ -161,6 +161,10 @@ Once it passes, `.github/workflows/auto-merge.yml` takes over:
 
 For an account's first PR to this repo, GitHub asks a maintainer to click "Approve and run workflows" before anything runs; from that account's second PR onward it is fully automatic.
 
+There is also a daily `.github/workflows/stars.yml` ("更新 Star 快照"): every day at 02:17 UTC it runs `scripts/fetch_stars.py` with the built-in `GITHUB_TOKEN` and writes the star counts of all 125 GitHub repos into `data/stars.json`. It only commits when a number actually changed, so you won't get an empty commit every morning; the page renders those numbers on first paint instead of making every visitor hit GitHub's 60-requests-per-hour anonymous limit. Non-GitHub URLs (GitLab, Gitee, …) are skipped — there is no star count to fetch there.
+
+Branch protection on `main` only blocks force pushes and deletions, not required status checks: a required check would reject this machine commit with `GH006` (a directly pushed commit carries no check status). Validation still gates merging — `auto-merge.yml` only queues a merge once "数据校验" succeeds.
+
 ## License
 
 Code and docs are [MIT](LICENSE). Entries are curated by hand and their homepages, repos, and project status can change upstream; names, trademarks, and icons belong to their respective owners.
