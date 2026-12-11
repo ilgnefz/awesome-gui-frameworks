@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -32,15 +33,30 @@ FRAMEWORKS = DATA_DIR / "frameworks.json"
 SNAPSHOT = DATA_DIR / "stars.json"
 
 
-def collect_repos() -> list[str]:
+GITHUB_SLUG = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+
+
+def collect_repos() -> tuple[list[str], list[str]]:
+    """返回 (要抓的 GitHub owner/repo, 跳过的不适用地址)。
+
+    repo 允许写完整 URL（GitLab / Gitee / Codeberg 等），这些平台没有 GitHub
+    Star，抓过去只会 404，所以直接跳过——卡片上本来也不显示 Star。
+    """
     doc = json.loads(FRAMEWORKS.read_text(encoding="utf-8"))
     repos: list[str] = []
+    skipped: list[str] = []
     for language in doc.get("languages", []):
         for fw in language.get("frameworks", []):
             repo = str(fw.get("repo") or "").strip()
-            if repo and repo not in repos:
+            if not repo:
+                continue
+            if not GITHUB_SLUG.match(repo):
+                if repo not in skipped:
+                    skipped.append(repo)
+                continue
+            if repo not in repos:
                 repos.append(repo)
-    return repos
+    return repos, skipped
 
 
 def fetch_stars(repo: str, token: str | None) -> int:
@@ -73,8 +89,10 @@ def load_old_snapshot() -> dict[str, int]:
 def main() -> int:
     dry_run = "--dry-run" in sys.argv
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    repos = collect_repos()
-    print(f"共 {len(repos)} 个仓库，认证方式：{'GITHUB_TOKEN' if token else '匿名（60 次/小时）'}")
+    repos, skipped = collect_repos()
+    print(f"共 {len(repos)} 个 GitHub 仓库，认证方式：{'GITHUB_TOKEN' if token else '匿名（60 次/小时）'}")
+    for repo in skipped:
+        print(f"  跳过非 GitHub 仓库：{repo}")
 
     fresh: dict[str, int] = {}
     failed: list[tuple[str, str]] = []

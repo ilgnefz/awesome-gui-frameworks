@@ -1,0 +1,106 @@
+# 每天抓一次 Star 数，写进 data/stars.json 再推回 main。
+#
+# 为什么要有这个：访客浏览器直接打 GitHub API 只有 60 次/小时（按 IP），
+# 126 个仓库根本不够看，首屏常常全是「—」。仓库里存一份快照，页面一打开
+# 就有数字，浏览器端再按需刷新。
+#
+# 用内置 GITHUB_TOKEN（5000 次/小时），不需要配 secrets。
+# 直接推 main，不走 PR：GITHUB_TOKEN 创建的事件不会触发工作流，
+# 开 PR 的话「校验数据」和「自动合并」都不会跑，PR 只会干等着。
+name: 更新 Star 快照
+
+on:
+  schedule:
+    # 02:17 UTC = 北京 10:17，避开整点拥堵
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stars
+  cancel-in-progress: false
+
+jobs:
+  stars:
+    name: 抓取 Star
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 抓取 Star 数
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/fetch_stars.py 2>&1 | tee stars.log
+
+      # 只有数字真的变了才提交：脚本每次都会刷新 updated_at，
+      # 光凭 git diff 判断会变成「天天一条空提交」。
+      - name: 数字有变化才提交
+        id: commit
+        run: |
+          previous=$(git show HEAD:data/stars.json | python -c \
+            'import json,sys; print(json.dumps(json.load(sys.stdin).get("repos", {}), sort_keys=True))')
+          current=$(python -c \
+            'import json; print(json.dumps(json.load(open("data/stars.json"))["repos"], sort_keys=True))')
+
+          if [ "$previous" = "$current" ]; then
+            git checkout -- data/stars.json
+            echo "Star 数没有变化，不提交（快照时间保持上一次真正更新的时刻）"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          count=$(python -c 'import json; print(len(json.load(open("data/stars.json"))["repos"]))')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stars.json
+          git commit -m "chore(stars): 更新 ${count} 个仓库的 Star 快照"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      # 抓取期间别人可能刚推过 main，被拒就 rebase 再来一次
+      - name: 推回 main
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "✓ 已推送（第 $attempt 次尝试）"
+              exit 0
+            fi
+            echo "推送被拒，拉取远端后重试（第 $attempt 次）"
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
+          done
+          echo "::error::连续 3 次推送失败，请手动检查 main 是否被保护规则拦住"
+          exit 1
+
+      - name: 写入摘要
+        if: always()
+        run: |
+          {
+            echo "## Star 快照"
+            echo
+            if [ -s stars.log ]; then
+              head -n 1 stars.log
+            fi
+            if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+              echo "**已提交**：${{ steps.commit.outputs.count }} 个仓库的数值有变化"
+            else
+              echo "**无变化**：本次没有提交"
+            fi
+            if [ -s stars.log ] && grep -q '未取到数值' stars.log; then
+              echo
+              echo '```'
+              grep '未取到数值' stars.log || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
