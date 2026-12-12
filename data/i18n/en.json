@@ -151,7 +151,10 @@
     "kernetile": "C++20 declarative UI in the Fluent 2 style with a SwiftUI/Flutter-like fluent DSL; pairs a GPU-compute renderer with a multi-threaded SIMD CPU tile rasterizer, in single-file apps around 700 KB.",
     "native-shell": "A cross-platform native UI framework in Rust: write the UI in TSX and it lands on each platform's own views (HTML on the web, character cells in a terminal), one codebase for desktop, mobile, and web.",
     "eui-neo": "A declarative, self-rendered C++17 UI framework with GLFW/SDL2 windowing and OpenGL/Vulkan rendering; ships a scientific plotting module (curves, heatmaps, 3D volumes) aimed at desktop tools and instrument software.",
-    "ratatui": "A Rust library for terminal UIs: lay out widgets cell by cell and run on any terminal through backends such as crossterm. Rich widget ecosystem and solid docs make it the go-to for TUI tools."
+    "ratatui": "A Rust library for terminal UIs: lay out widgets cell by cell and run on any terminal through backends such as crossterm. Rich widget ecosystem and solid docs make it the go-to for TUI tools.",
+    "bui": "Blender's interface engine pulled out into a standalone toolkit: Blender's own widgets plus an HTML/CSS and React/Svelte/Vue layer on top, with ready bindings for Rust, Python, C/C++, Lua, Ruby, C#, Go, and D.",
+    "zekit": "A self-contained C++20 desktop toolkit: one static library with windowing, three GPU backends (D3D12 / OpenGL / Vulkan), and 80+ widgets. Widgets are plain values, and fonts, IME, and themes are built in — no SDKs to install.",
+    "windows-rs": "Microsoft's official Rust bindings for Windows APIs, covering Win32, COM, WinRT, and WinUI 3. There is no widget layer: you build native Windows UI from the raw APIs, and plenty of Rust frameworks sit on top of it."
   },
   "tags": {
     "webview": {

@@ -225,6 +225,23 @@
           "license": "BSL-1.0"
         },
         {
+          "id": "bui",
+          "name": "BUI",
+          "homepage": "https://bui.preetham.top/",
+          "repo": "ppmpreetham/BUI",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "web"
+          ],
+          "license": "GPL-3.0-or-later",
+          "icon": "bui.png"
+        },
+        {
           "id": "cegui",
           "name": "CEGUI",
           "homepage": "https://cegui.org.uk/",
@@ -690,6 +707,19 @@
           ],
           "license": "wxWindows",
           "icon": "wxwidgets.png"
+        },
+        {
+          "id": "zekit",
+          "name": "Zekit",
+          "homepage": "",
+          "repo": "Z-ze489/Zekit",
+          "tags": [
+            "self-rendered",
+            "retained-mode",
+            "windows",
+            "linux"
+          ],
+          "license": "MIT"
         }
       ]
     },
@@ -2236,6 +2266,17 @@
           ],
           "license": "MIT",
           "icon": "relm4.svg"
+        },
+        {
+          "id": "windows-rs",
+          "name": "Rust for Windows",
+          "homepage": "https://microsoft.github.io/windows-docs-rs/",
+          "repo": "microsoft/windows-rs",
+          "tags": [
+            "native",
+            "windows"
+          ],
+          "license": "Apache-2.0"
         },
         {
           "id": "slint",

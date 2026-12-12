@@ -18,6 +18,23 @@
       "license": "BSL-1.0"
     },
     {
+      "id": "bui",
+      "name": "BUI",
+      "homepage": "https://bui.preetham.top/",
+      "repo": "ppmpreetham/BUI",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "web"
+      ],
+      "license": "GPL-3.0-or-later",
+      "icon": "bui.png"
+    },
+    {
       "id": "cegui",
       "name": "CEGUI",
       "homepage": "https://cegui.org.uk/",
@@ -482,6 +499,19 @@
       ],
       "license": "wxWindows",
       "icon": "wxwidgets.png"
+    },
+    {
+      "id": "zekit",
+      "name": "Zekit",
+      "homepage": "",
+      "repo": "Z-ze489/Zekit",
+      "tags": [
+        "self-rendered",
+        "retained-mode",
+        "windows",
+        "linux"
+      ],
+      "license": "MIT"
     }
   ]
 }
