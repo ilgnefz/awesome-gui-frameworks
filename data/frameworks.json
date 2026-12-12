@@ -309,6 +309,21 @@
           "icon": "elements.png"
         },
         {
+          "id": "eui-neo",
+          "name": "EUI-NEO",
+          "homepage": "https://sudoevolve.github.io/EUI-NEO/",
+          "repo": "sudoevolve/EUI-NEO",
+          "tags": [
+            "self-rendered",
+            "declarative",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "Apache-2.0",
+          "icon": "eui-neo.svg"
+        },
+        {
           "id": "fltk",
           "name": "FLTK",
           "homepage": "https://www.fltk.org/",
@@ -2190,6 +2205,22 @@
           ],
           "license": "Apache-2.0",
           "icon": "native-shell.svg"
+        },
+        {
+          "id": "ratatui",
+          "name": "Ratatui",
+          "homepage": "https://ratatui.rs/",
+          "repo": "ratatui/ratatui",
+          "tags": [
+            "self-rendered",
+            "immediate-mode",
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "license": "MIT",
+          "icon": "ratatui.svg",
+          "iconTone": "dark"
         },
         {
           "id": "relm4",

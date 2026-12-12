@@ -149,7 +149,9 @@
     "wxerlang": "The wx module that ships with Erlang/OTP, bringing wxWidgets native widgets to Erlang desktop tools.",
     "erlang-gui": "An experiment in building native GUIs from Erlang, with the Rust side owning windows and rendering.",
     "kernetile": "C++20 declarative UI in the Fluent 2 style with a SwiftUI/Flutter-like fluent DSL; pairs a GPU-compute renderer with a multi-threaded SIMD CPU tile rasterizer, in single-file apps around 700 KB.",
-    "native-shell": "A cross-platform native UI framework in Rust: write the UI in TSX and it lands on each platform's own views (HTML on the web, character cells in a terminal), one codebase for desktop, mobile, and web."
+    "native-shell": "A cross-platform native UI framework in Rust: write the UI in TSX and it lands on each platform's own views (HTML on the web, character cells in a terminal), one codebase for desktop, mobile, and web.",
+    "eui-neo": "A declarative, self-rendered C++17 UI framework with GLFW/SDL2 windowing and OpenGL/Vulkan rendering; ships a scientific plotting module (curves, heatmaps, 3D volumes) aimed at desktop tools and instrument software.",
+    "ratatui": "A Rust library for terminal UIs: lay out widgets cell by cell and run on any terminal through backends such as crossterm. Rich widget ecosystem and solid docs make it the go-to for TUI tools."
   },
   "tags": {
     "webview": {
