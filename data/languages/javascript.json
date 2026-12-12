@@ -125,6 +125,40 @@
       "icon": "nw.png"
     },
     {
+      "id": "perry",
+      "name": "Perry",
+      "homepage": "https://www.perryts.com/",
+      "repo": "PerryTS/perry",
+      "tags": [
+        "native",
+        "declarative",
+        "windows",
+        "macos",
+        "linux",
+        "ios",
+        "android",
+        "web"
+      ],
+      "license": "MIT",
+      "icon": "perry-mark.svg"
+    },
+    {
+      "id": "pocketjs",
+      "name": "PocketJS",
+      "homepage": "https://pocketjs.dev/",
+      "repo": "pocket-nexus/pocketjs",
+      "tags": [
+        "self-rendered",
+        "declarative",
+        "macos",
+        "ios",
+        "web",
+        "embedded"
+      ],
+      "license": "MIT",
+      "icon": "pocketjs.svg"
+    },
+    {
       "id": "react-native",
       "name": "React Native",
       "homepage": "https://reactnative.dev/",

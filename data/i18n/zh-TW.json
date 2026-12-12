@@ -154,7 +154,11 @@
     "ratatui": "Rust 的終端機 UI 函式庫，以字元單元拼出介面，搭配 crossterm 等後端跑在各種終端機裡；元件生態齊全、文件紮實，做 TUI 工具基本繞不開它。",
     "bui": "把 Blender 介面的繪製引擎單獨拆出來的 UI 工具包：內建 Blender 那套控制項，也能用 HTML/CSS 或 React、Svelte、Vue 寫介面，Rust、Python、C/C++、Lua、Ruby、C#、Go、D 都有現成綁定。",
     "zekit": "C++20 自帶一切桌面工具包，一個靜態函式庫就含視窗、D3D12 / OpenGL / Vulkan 三套渲染後端和 80 多個控制項；控制項是值語意，字型、輸入法、主題全部內建，不必另裝任何 SDK。",
-    "windows-rs": "微軟官方的 Windows API Rust 綁定，Win32、COM、WinRT 和 WinUI 3 都能直接呼叫；本身不封裝控制項，等於用 Rust 從零寫原生 Windows 介面，也是不少 Rust 框架的底層。"
+    "windows-rs": "微軟官方的 Windows API Rust 綁定，Win32、COM、WinRT 和 WinUI 3 都能直接呼叫；本身不封裝控制項，等於用 Rust 從零寫原生 Windows 介面，也是不少 Rust 框架的底層。",
+    "perry": "用 Rust 寫的 TypeScript 編譯器，把 TS/JS 直接編譯成原生執行檔，不帶 Node 也不帶瀏覽器核心；配 SwiftUI 風格的宣告式 API，介面落到各平台原生控制項，桌面、手機、手錶與 TV 都能出包。",
+    "pocketjs": "面向小裝置與老機器的 JS 原生 UI 執行環境：用 SolidJS 寫元件、QuickJS 跑邏輯，Rust 核心單執行緒做 flexbox 版面並逐像素繪製，沒有 DOM、CSS 引擎和 WebView；PSP、PS Vita、ESP32、電子墨水閱讀器上都跑過。",
+    "pythonnative": "在 Python 裡寫 Android / iOS 原生應用程式：React 式的函式元件與 hooks，UIKit 與 Android 原生控制項由 Swift / Kotlin 端承載，另有瀏覽器預覽與無頭測試。",
+    "pam-native": "用 PHP 寫 Android / iOS 原生應用程式：以 C 撰寫的協調層驅動 UIKit 與 Android View，搭配訊號式狀態、導覽與 UI 執行緒動畫，不跑 JS 引擎也沒有 WebView。"
   },
   "tags": {
     "webview": {

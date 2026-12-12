@@ -188,6 +188,20 @@
       "icon": "pysimple.png"
     },
     {
+      "id": "pythonnative",
+      "name": "PythonNative",
+      "homepage": "https://pythonnative.com/",
+      "repo": "pythonnative/pythonnative",
+      "tags": [
+        "native",
+        "declarative",
+        "android",
+        "ios"
+      ],
+      "license": "MIT",
+      "icon": "python-native.png"
+    },
+    {
       "id": "slint",
       "name": "Slint",
       "homepage": "https://slint.dev/",

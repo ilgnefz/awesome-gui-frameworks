@@ -1,0 +1,21 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "color": "#4F5D95",
+  "frameworks": [
+    {
+      "id": "pam-native",
+      "name": "PAM Native",
+      "homepage": "https://pamphp.com/native/overview/",
+      "repo": "push-in/pam-native",
+      "tags": [
+        "native",
+        "declarative",
+        "android",
+        "ios"
+      ],
+      "license": "Apache-2.0",
+      "icon": "pam.svg"
+    }
+  ]
+}

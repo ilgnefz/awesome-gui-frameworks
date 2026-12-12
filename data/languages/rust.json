@@ -303,7 +303,8 @@
         "native",
         "windows"
       ],
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "icon": "microsoft.png"
     },
     {
       "id": "xilem",

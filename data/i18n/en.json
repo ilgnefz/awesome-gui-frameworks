@@ -154,7 +154,11 @@
     "ratatui": "A Rust library for terminal UIs: lay out widgets cell by cell and run on any terminal through backends such as crossterm. Rich widget ecosystem and solid docs make it the go-to for TUI tools.",
     "bui": "Blender's interface engine pulled out into a standalone toolkit: Blender's own widgets plus an HTML/CSS and React/Svelte/Vue layer on top, with ready bindings for Rust, Python, C/C++, Lua, Ruby, C#, Go, and D.",
     "zekit": "A self-contained C++20 desktop toolkit: one static library with windowing, three GPU backends (D3D12 / OpenGL / Vulkan), and 80+ widgets. Widgets are plain values, and fonts, IME, and themes are built in — no SDKs to install.",
-    "windows-rs": "Microsoft's official Rust bindings for Windows APIs, covering Win32, COM, WinRT, and WinUI 3. There is no widget layer: you build native Windows UI from the raw APIs, and plenty of Rust frameworks sit on top of it."
+    "windows-rs": "Microsoft's official Rust bindings for Windows APIs, covering Win32, COM, WinRT, and WinUI 3. There is no widget layer: you build native Windows UI from the raw APIs, and plenty of Rust frameworks sit on top of it.",
+    "perry": "A TypeScript compiler written in Rust that emits native executables — no Node, no bundled browser engine. A SwiftUI-style declarative API lands on each platform's real widgets, from desktop to phones, watches, and TV.",
+    "pocketjs": "A native UI runtime for small and old devices: SolidJS components on a QuickJS guest, with a Rust core doing flexbox layout and drawing every pixel on one thread — no DOM, CSS engine, or WebView. It has booted on PSP, PS Vita, ESP32, and e-ink readers.",
+    "pythonnative": "Native Android and iOS apps written in Python: React-style function components and hooks over UIKit and Android widgets, plus a browser preview and headless testing.",
+    "pam-native": "Native Android and iOS apps in PHP: a C reconciler drives UIKit and Android Views, with signal-based state, navigation, and UI-thread animation — no JS engine, no WebView."
   },
   "tags": {
     "webview": {
