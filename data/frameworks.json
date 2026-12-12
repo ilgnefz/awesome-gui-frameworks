@@ -1595,7 +1595,7 @@
             "web"
           ],
           "license": "MIT",
-          "icon": "perry-mark.svg"
+          "icon": "perry.svg"
         },
         {
           "id": "pocketjs",
